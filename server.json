@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.cell-labs-inc/revdesk-product",
-  "title": "RevDesk Product MCP",
-  "description": "Review calls and usage, manage RevDesk phone numbers and caller IDs, send SMS, and place or end calls through scoped, approval-aware tools for AI assistants.",
-  "version": "1.1.0",
+  "title": "RevDesk",
+  "description": "Turn inquiries into bookings and sales with AI agents, adaptive campaigns, calls and texts.",
+  "version": "1.1.1",
   "websiteUrl": "https://www.revdesk.com/developers",
   "icons": [
     {
@@ -19,8 +19,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer followed by a least-privilege RevDesk API key",
-          "isRequired": true,
+          "description": "For clients without OAuth, enter Bearer followed by a scoped RevDesk API key.",
+          "isRequired": false,
           "isSecret": true
         }
       ]

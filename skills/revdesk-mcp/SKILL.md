@@ -16,16 +16,17 @@ Use this skill when a user wants an agent or MCP client to call RevDesk tools.
 - Server metadata: `https://mcp.revdesk.com/.well-known/mcp`
 - Permission metadata: `https://mcp.revdesk.com/.well-known/oauth-protected-resource`
 
-An MCP client may initialize and inspect tool schemas without a credential. To read organization
-data or invoke any tool, configure `Authorization: Bearer <RevDesk API key>` in the client's secret
-store. Use a key containing only the scopes needed by the tools the user selected.
+An MCP client may initialize and inspect tool schemas without a credential. To read workspace data
+or invoke a tool, sign in with RevDesk OAuth and choose the intended workspace. Clients without
+OAuth can send a scoped RevDesk API key in the `Authorization: Bearer` header. Store the key in the
+client's secret store. Request only the scopes needed for the selected tools.
 
 ## Safety
 
 - Read `annotations` during tool discovery.
 - Read-only tools may run when they match the user's request and expose only authorized data.
 - Require explicit approval for tools marked destructive or non-idempotent, including sending SMS,
-  placing or hanging up calls, and buying phone numbers.
+  placing or hanging up calls, and starting campaigns.
 - Do not echo tool credentials or sensitive call content into prompts, logs, or source files.
 - If a tool returns a scope error, request the named scope instead of replacing the key with an
   all-access key.

@@ -6,7 +6,8 @@ plugin metadata, and MCP registry metadata.
 - Prefer the generated SDK or the documented REST API over browser automation.
 - Read `https://www.revdesk.com/developers` and `https://www.revdesk.com/openapi.json` before
   inventing an endpoint or request shape.
-- Use an organization-scoped API key with only the scopes needed for the task.
+- For MCP, sign in with RevDesk OAuth and select the intended workspace. For the SDK, CLI, or an
+  MCP client without OAuth, use an organization-scoped API key. Request only the scopes needed.
 - Treat calls, messages, number purchases, hangups, and other external side effects as approval
   boundaries. Never perform them merely to test connectivity.
 - Keep credentials in environment or secret stores; never write them into source, prompts, or logs.

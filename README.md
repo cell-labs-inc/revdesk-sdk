@@ -1,8 +1,11 @@
 # @revdesk/sdk
 
-The official typed TypeScript client for the [RevDesk](https://revdesk.com) v1 API. Connect business
-calling, messaging, phone-number operations, contacts, jobs, usage, and webhooks to the rest of your
-revenue workflow with generated types and a bundled CLI.
+RevDesk helps sales and service teams grow revenue and close deals faster. Our Customer Relationship
+Acceleration (CRA) platform brings iMessage, WhatsApp and lead nurturing to the team you already
+have. Use RevDesk alongside your existing CRM or as a standalone platform.
+
+This repository contains the official TypeScript SDK and CLI for the RevDesk v1 API, agent skills,
+and connection settings for the hosted MCP server.
 
 [![npm](https://img.shields.io/npm/v/@revdesk/sdk)](https://www.npmjs.com/package/@revdesk/sdk)
 [![agent skills](https://img.shields.io/badge/agent_skills-skills.sh-111827)](https://skills.sh/cell-labs-inc/revdesk-sdk)
@@ -15,7 +18,7 @@ revenue workflow with generated types and a bundled CLI.
 [OpenAPI schema](https://www.revdesk.com/openapi.json) ·
 [MCP server](https://www.revdesk.com/developers/mcp) ·
 [CLI](https://www.revdesk.com/developers/cli) ·
-[MCP registry listing](https://glama.ai/mcp/connectors/io.github.cell-labs-inc/revdesk-product)
+[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.cell-labs-inc%2Frevdesk-product/versions/latest)
 
 ## Install
 
@@ -46,6 +49,17 @@ npx @revdesk/sdk request GET '/v1/calls?limit=10'
 
 ## AI agents
 
+Connect an MCP client to `https://mcp.revdesk.com/mcp` using Streamable HTTP. Sign in to RevDesk
+with OAuth and choose your workspace. Clients without OAuth can use a scoped RevDesk API key as
+a bearer token. Tool schemas are public. Reading workspace data and running tools require
+authorization.
+
+Try asking your assistant:
+
+- Who asked for a quote this week and is still waiting to hear from us? Draft a follow-up for each person.
+- Help me set up an AI agent on our service line to answer calls and book appointments.
+- Draft a campaign for leads who went quiet after a quote. Start with a call and text anyone we miss.
+
 This repository publishes installable agent skills, a portable
 [Agent Plugin](https://agent-plugins.org/specification), MCP connection metadata, and a Codex plugin
 alongside the SDK:
@@ -54,9 +68,9 @@ alongside the SDK:
 npx skills add cell-labs-inc/revdesk-sdk
 ```
 
-The included skills teach agents how to discover the RevDesk API safely, choose least-privilege
-scopes, use the SDK and CLI, and connect to the remote MCP server. Tool schemas are public; every
-tool call and every organization-data request requires an organization-scoped API key.
+The skills cover API discovery, workspace permissions, the SDK and CLI, and the remote MCP server.
+See the [ChatGPT and Claude setup guide](https://docs.revdesk.com/app/chatgpt-and-claude) for the
+sign-in flow and examples.
 
 ## Browser calling
 
@@ -81,4 +95,4 @@ automatic provenance; no long-lived npm publish token is stored in GitHub.
 
 ## License
 
-[MIT](./LICENSE) © Cell Labs, Inc.
+[MIT](./LICENSE) © Cell Labs, Inc. dba RevDesk

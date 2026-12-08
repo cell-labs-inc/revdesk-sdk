@@ -1,7 +1,7 @@
 {
   "name": "revdesk",
   "version": "1.0.0",
-  "description": "Build and operate RevDesk voice, messaging, phone-number, webhook, SDK, CLI, and MCP integrations.",
+  "description": "RevDesk helps sales and service teams grow revenue and close deals faster with AI agents and adaptive campaigns. Connect to RevDesk through its MCP server, SDK or CLI.",
   "author": {
     "name": "Cell Labs, Inc.",
     "email": "support@revdesk.com",
@@ -15,8 +15,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "RevDesk",
-    "shortDescription": "Voice, messaging, and revenue-work tools",
-    "longDescription": "Connect Codex and ChatGPT to RevDesk's documented API and remote MCP server. Discover voice, messaging, phone-number, usage, webhook, SDK, and CLI surfaces; request least-privilege credentials; and preserve approval boundaries around actions that reach customers or incur cost.",
+    "shortDescription": "Turn inquiries into bookings",
+    "longDescription": "RevDesk helps sales and service teams grow revenue and close deals faster. Our Customer Relationship Acceleration (CRA) platform brings iMessage, WhatsApp and lead nurturing to the team you already have. Use RevDesk alongside your existing CRM or as a standalone platform.\n\nIn Codex, set up an AI agent on your business line to get more bookings and sales. Build adaptive campaigns that nurture prospective customers automatically and help you qualify more leads. Use buying signals and service history to time your outreach. Call when a buyer returns to your webpage, text after they watch a video, or engage when they’re likely to convert. RevDesk does the work it takes to get a buyer ready, so your team can spend more of its day having the conversations that close deals.",
     "developerName": "Cell Labs, Inc.",
     "category": "Business & Operations",
     "capabilities": ["Interactive", "Read", "Write"],
@@ -29,9 +29,9 @@
     "logoDark": "./assets/logo-on-dark.png",
     "screenshots": [],
     "defaultPrompt": [
-      "Show me how to connect to the RevDesk API with the smallest required scopes",
-      "Connect my agent to the RevDesk MCP server and explain which actions need approval",
-      "Use the RevDesk SDK to inspect recent calls without changing any account data"
+      "Who asked for a quote this week and is still waiting to hear from us? Draft a follow-up for each person.",
+      "Help me set up an AI agent on our service line to answer calls and book appointments.",
+      "Draft a campaign for leads who went quiet after a quote. Start with a call and text anyone we miss."
     ]
   }
 }

@@ -1,29 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.cell-labs-inc/revdesk-product",
-  "title": "RevDesk",
-  "description": "Turn inquiries into bookings and sales with AI agents, adaptive campaigns, calls and texts.",
-  "version": "1.1.1",
-  "websiteUrl": "https://www.revdesk.com/developers",
-  "icons": [
-    {
-      "src": "https://www.revdesk.com/compressed.png",
-      "mimeType": "image/png",
-      "sizes": ["1024x1024"]
-    }
-  ],
+  "name": "io.github.cell-labs-inc/revbooks-titling",
+  "title": "RevBooks 50-State Vehicle Titling & Tax",
+  "description": "Zero-auth MCP server for 50-state + DC vehicle sales tax reciprocity, trade-in credits",
+  "version": "1.0.0",
+  "websiteUrl": "https://revbooks.app",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.revdesk.com/mcp",
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "For clients without OAuth, enter Bearer followed by a scoped RevDesk API key.",
-          "isRequired": false,
-          "isSecret": true
-        }
-      ]
+      "url": "https://revbooks.app/mcp"
     }
   ]
 }

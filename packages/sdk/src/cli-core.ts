@@ -9,7 +9,7 @@ export interface CliIo {
   stderr: (value: string) => void;
 }
 
-export const CLI_VERSION = "0.2.2";
+export const CLI_VERSION = "0.3.0";
 
 export const CLI_HELP = `RevDesk CLI
 

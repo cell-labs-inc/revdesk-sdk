@@ -24,6 +24,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/agents/{id}/knowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get an agent's knowledge
+         * @description Which knowledge an AI agent uses. `uses: all` means everything in GET /v1/knowledge; `selected` means only the listed sources.
+         */
+        get: operations["v1_agents_id_knowledge_get"];
+        /**
+         * Set an agent's knowledge
+         * @description Replaces the list of knowledge sources an AI agent may use. Send every id the agent should use; an empty list lets it use everything the workspace knows. The next call uses the change. Requires an owner or admin.
+         */
+        put: operations["v1_agents_id_knowledge_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/agents": {
         parameters: {
             query?: never;
@@ -37,7 +61,11 @@ export interface paths {
          */
         get: operations["v1_agents_get"];
         put?: never;
-        post?: never;
+        /**
+         * Create an AI agent
+         * @description Adds an AI agent to the workspace with the recommended voice, greeting and instructions, the same as adding one in the app. It answers no phone line until one is pointed at it (PATCH /v1/phone-numbers/{id} with `agent_id`), and starter playbooks start as drafts. Adding an agent has no software-seat price. Requires an owner or admin of the workspace and a workspace plan.
+         */
+        post: operations["v1_agents_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -58,7 +86,11 @@ export interface paths {
         get: operations["v1_agents_id_get"];
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Remove an AI agent
+         * @description Permanently removes an AI agent, the same as removing it in the app. It is refused (409) while the agent still answers a phone line or owns an unfinished task: point those lines at another agent with PATCH /v1/phone-numbers/{id} first. Removing a team's default agent makes the oldest remaining agent in that team the default; the last agent in a team can't be removed. Requires an owner or admin.
+         */
+        delete: operations["v1_agents_id_delete"];
         options?: never;
         head?: never;
         /**
@@ -100,6 +132,298 @@ export interface paths {
          * @description Returns recent appointments (bookings) for the authenticated organization, newest first.
          */
         get: operations["v1_appointments_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/audiences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List audiences
+         * @description Saved audiences (lists of customers) a campaign can reach, most recently changed first, with how many people each holds and how many can be called, texted or emailed. Pass an audience's `id` as `audience_id` on POST /v1/campaigns.
+         */
+        get: operations["v1_audiences_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auto/checklist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Generate dynamic 50-state F&I and DMV document checklist
+         * @description Returns the exact required desk, F&I, buyer-action, and title-vault documents (with wet_ink, notarized, esign_ok, or copy_ok signature requirements) plus the out-of-state 60-day plate countdown for any deal structure across all 50 states.
+         */
+        post: operations["v1_auto_checklist_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auto/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search workspace vehicle and RV listings with automotive and RV filters
+         * @description Organization-scoped search over active vehicle and RV inventory supporting RV class, sleeps, length, slide-outs, dry weight, GVWR, year/make/model, condition, and price range filters.
+         */
+        get: operations["v1_auto_listings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auto/specs/{vin}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get normalized vehicle and RV specifications by VIN
+         * @description Merges NHTSA vPIC factory data, RevDesk's curated RV & chassis WMI catalog, and normalized dealer inventory corpus specs (GVWR, dry weight, hitch weight estimate, length, slide-outs, sleeps, MSRP, engine, transmission, and drivetrain).
+         */
+        get: operations["v1_auto_specs_vin_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auto/taxes/{vin}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Calculate vehicle taxes and fees by VIN
+         * @description Convenience GET endpoint that decodes the 17-character VIN for vehicle category, fuel type, and GVWR, then computes the full 50-state ZIP/county/district tax, reciprocity, title, and registration breakdown.
+         */
+        get: operations["v1_auto_taxes_vin_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auto/taxes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Calculate 50-state vehicle taxes, title, and registration fees
+         * @description Resolves a buyer ZIP code or state + county into itemized state sales tax, local county surtax, trade-in credit caps, rebate taxability, dealer doc-fee caps, title and registration fees, Texas HB 718 / HB 3297 / OCCC deputy fees, and 50-state out-of-state reciprocity with safety margin buffer and official agency source URLs.
+         */
+        post: operations["v1_auto_taxes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auto/values/{vin}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get nationwide anonymized market valuation bands and book values by VIN
+         * @description Computes anonymized retail comp percentiles (p10/p25/median/p75/p90), average days on lot, and mileage-adjusted retail estimates from RevDesk's multi-dealer inventory corpus (strictly stripped of dealer identity and unit costs), plus external guide book values when a guide adapter is configured.
+         */
+        get: operations["v1_auto_values_vin_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auto/vin/{vin}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Decode a VIN and fetch open NHTSA recalls
+         * @description Validates a 17-character VIN (including ISO 3779 check digit), decodes factory specs via NHTSA vPIC, fetches open NHTSA safety recalls, and returns normalized vehicle attributes including Texas Form 130-U Box 11 rounded empty weight and light-trailer exemption status.
+         */
+        get: operations["v1_auto_vin_vin_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/booking-hours/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get booking hours
+         * @description Fetch one booking-hours schedule with its weekly hours and date overrides.
+         */
+        get: operations["v1_booking_hours_id_get"];
+        /**
+         * Replace booking hours
+         * @description Replace a schedule's name, time zone, weekly hours and date overrides. Changes when customers can book every booking option that uses it; while any do, send apply_to_booking_options_in_use: true or get a 409.
+         */
+        put: operations["v1_booking_hours_id_put"];
+        post?: never;
+        /**
+         * Delete booking hours
+         * @description Delete a booking-hours schedule. Cannot be undone. If booking options use it, the call returns 409 unless remove_from_booking_options=true, which takes it off them first.
+         */
+        delete: operations["v1_booking_hours_id_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/booking-hours": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List booking hours
+         * @description List the workspace's booking-hours schedules with their weekly hours, date overrides (closures and special hours) and how many booking options use each one.
+         */
+        get: operations["v1_booking_hours_get"];
+        put?: never;
+        /**
+         * Create booking hours
+         * @description Create a booking-hours schedule. It has no effect until a booking option uses it (PATCH /v1/booking-options/{id}). A date override without times closes that whole day.
+         */
+        post: operations["v1_booking_hours_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/booking-options/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Set a booking option's hours
+         * @description Choose the booking-hours schedule a booking option follows. Changes when customers can book it right away.
+         */
+        patch: operations["v1_booking_options_id_patch"];
+        trace?: never;
+    };
+    "/v1/booking-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List booking options
+         * @description List the workspace's shared booking options with their length and the booking-hours schedule each follows (null means it follows its hosts' own availability).
+         */
+        get: operations["v1_booking_options_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/calendars/destination": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose the calendar bookings go to
+         * @description Set which connected calendar new bookings for the authenticated user are added to. The calendar must be connected and not read-only.
+         */
+        put: operations["v1_calendars_destination_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/calendars": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List connected calendars
+         * @description List the calendars the authenticated user has connected (Google, Microsoft 365, Apple and others), which are checked for conflicts, and which one receives new bookings. Connecting a new calendar requires the provider's sign-in in a browser: send the user to connect_url.
+         */
+        get: operations["v1_calendars_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -635,7 +959,7 @@ export interface paths {
         put?: never;
         /**
          * Hang up a call
-         * @description Ends an in-progress call by tearing down its media room. Idempotent — hanging up an already-ended call returns success.
+         * @description Ends a call or cancels an unused browser calling ticket. Idempotent for terminal calls. mode=setup_failed records a browser setup error and cancels only unused tickets; mode=cancel_setup cancels only unused tickets. Both setup modes leave originated calls untouched. With no mode, active calls are hung up normally.
          */
         post: operations["v1_calls_id_hangup_post"];
         delete?: never;
@@ -748,6 +1072,262 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/campaigns/{id}/enroll/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview contact enrollment
+         * @description Check for an existing enrollment and inspect the first configured email, text or call step. No contact or enrollment is written and no outreach is scheduled. Delivery checks still run at send time.
+         */
+        post: operations["v1_campaigns_id_enroll_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/campaigns/{id}/enroll": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Enroll a contact into a campaign
+         * @description Upsert a contact by phone or email and enroll them into an existing campaign. If the campaign is running, the first touchpoint (call, text, or email) is planned immediately. For a read-only check use /enroll/preview. This endpoint does not accept dry_run.
+         */
+        post: operations["v1_campaigns_id_enroll_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/campaigns/{id}/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pause a campaign
+         * @description Pause a running campaign. Nothing new goes out until it is started again; nobody mid-conversation is cut off.
+         */
+        post: operations["v1_campaigns_id_pause_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/campaigns/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a campaign
+         * @description One campaign with its steps and messages, how far people have got through them, and its results so far: touchpoints sent, calls connected, replies, qualified leads and bookings.
+         */
+        get: operations["v1_campaigns_id_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update a campaign
+         * @description Revise a campaign's name, goal, assigned agent, review mode, scheduled start, or omnichannel steps (email, SMS, voice). On a running campaign, step edits safely keep enrolled contacts on their current step.
+         */
+        patch: operations["v1_campaigns_id_patch"];
+        trace?: never;
+    };
+    "/v1/campaigns/{id}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start a campaign
+         * @description Start a draft, scheduled or paused campaign. It begins calling, texting and emailing its people, which uses minutes and message credits. A campaign needs an agent before it can start.
+         */
+        post: operations["v1_campaigns_id_start_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/campaigns/{id}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Stop a campaign
+         * @description End a campaign for good. Nobody else is contacted by it and its people are released.
+         */
+        post: operations["v1_campaigns_id_stop_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/campaigns/consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Check outreach consent and opt-out status
+         * @description Checks the workspace's default-allow consent ledger for a phone number or email address. Absent rows return allowed=true; any opted_out, dnc, bounced, complained, or blocked record immediately denies outreach.
+         */
+        get: operations["v1_campaigns_consent_get"];
+        put?: never;
+        /**
+         * Record an opt-out, DNC, or consent event
+         * @description Atomically records channel consent or opt-out suppression and appends an immutable audit event. Hard opt-outs (opted_out, dnc, bounced, complained, blocked) are strictly preserved and can never be overwritten by backfills or imports.
+         */
+        post: operations["v1_campaigns_consent_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/campaigns/message-drafts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save an SMS or email campaign draft
+         * @description Create an unscheduled draft for the current members of a saved audience. Every message requires review. Saving does not contact anyone. Starting a campaign requires separate permission.
+         */
+        post: operations["v1_campaigns_message_drafts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/campaigns/policy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get adaptive outreach pacing policy
+         * @description Returns the workspace's adaptive channel pacing policy (email-first escalation to SMS and voice, default-allow outreach setting, and quiet-hour channel windows).
+         */
+        get: operations["v1_campaigns_policy_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update adaptive outreach pacing policy
+         * @description Configures workspace adaptive channel pacing (including adaptive email-to-SMS-to-voice escalation and list upload attestation). Requires workspace admin permissions.
+         */
+        patch: operations["v1_campaigns_policy_patch"];
+        trace?: never;
+    };
+    "/v1/campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List campaigns
+         * @description Campaigns in the workspace, newest first: outreach an agent runs for a list of people by call, text and email. Each one says whether it is running and how many people it reaches. GET /v1/campaigns/{id} adds its steps and results.
+         */
+        get: operations["v1_campaigns_get"];
+        put?: never;
+        /**
+         * Create a campaign draft
+         * @description Save a campaign as a draft: who to reach (a saved audience from GET /v1/audiences), which agent, and the steps with their messages. Nobody is contacted until POST /v1/campaigns/{id}/start. `people` in the response is how many the campaign will reach when started.
+         */
+        post: operations["v1_campaigns_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/campaigns/signals/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview a buying signal
+         * @description Check the matching campaign and its first configured email, text or call step for a new run. No event is consumed, contact changed or outreach scheduled. Submit the same event_id to /signals when ready. Live routing and delivery checks run again.
+         */
+        post: operations["v1_campaigns_signals_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/campaigns/signals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report a buying signal
+         * @description Route a known contact to one matching active campaign. Opening a run can start outreach immediately. Use /signals/preview to check first. Supply the same event_id for retries, even when rotating keys. Skipped events start no work. A signal never counts as a customer reply.
+         */
+        post: operations["v1_campaigns_signals_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/client-tokens": {
         parameters: {
             query?: never;
@@ -820,6 +1400,130 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/deal-checks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check deal paperwork
+         * @description Audits an unsorted signed deal packet (PDF or image) and/or live RevDesk deal against state & county rules, returning structured fixes, missing signatures, and estimated state/county fees. Zero SSN, DOB, or license numbers are stored.
+         */
+        post: operations["v1_deal_checks_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/integrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List apps and CRMs
+         * @description The apps and CRMs RevDesk works with (calendars, CRMs such as HubSpot, Google Sheets, Zapier, Slack…), whether each is connected to this workspace, and the RevDesk page to connect it. Lead feeds from listing sites and dealer CRMs are lead sources: see GET /v1/lead-sources.
+         */
+        get: operations["v1_integrations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/inventory/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get inventory status
+         * @description How many vehicles are available and, for each inventory feed, when it last synced, how many units it delivered and any error. Workspace admins only.
+         */
+        get: operations["v1_inventory_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/inventory/vehicles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search vehicles
+         * @description Searches the vehicles RevDesk can offer callers (available, pending and on order), at most 25 at a time.
+         */
+        get: operations["v1_inventory_vehicles_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/invitations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Cancel an invitation
+         * @description Cancel a pending invitation so its link stops working. Ids come from GET /v1/invitations. Owners and admins can cancel invitations.
+         */
+        delete: operations["v1_invitations_id_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List pending invitations
+         * @description List invitations that were sent and not yet accepted, newest first, with role and expiry.
+         */
+        get: operations["v1_invitations_get"];
+        put?: never;
+        /**
+         * Invite a member
+         * @description Invite someone to the workspace by email with a role. RevDesk emails them a link to join, exactly as the app's Invite people dialog does. Owners and admins can invite; only an owner can invite an owner.
+         */
+        post: operations["v1_invitations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/jobs/{jobId}": {
         parameters: {
             query?: never;
@@ -867,6 +1571,294 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/jurisdictions/{state}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get state & county title and tax rules
+         * @description Returns 50-state motor vehicle title & tax rules, ZIP-to-county local tax resolution unified with /v1/auto/taxes, out-of-state reciprocity & safety-buffer fee estimates, required title documents, and full Texas county + Full-Service Deputy (43 TAC 217.168) rules.
+         */
+        get: operations["v1_jurisdictions_state_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/knowledge/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove knowledge
+         * @description Permanently removes one knowledge document; agents stop finding it on their next lookup. To remove a website and every page read from it, use DELETE /v1/knowledge/websites/{id}.
+         */
+        delete: operations["v1_knowledge_id_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/knowledge/answers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove an answer
+         * @description Permanently removes a frequently asked question and its answer from every agent and line.
+         */
+        delete: operations["v1_knowledge_answers_id_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/knowledge/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List answers
+         * @description Lists the workspace's frequently asked questions and the answers its AI agents give, newest first.
+         */
+        get: operations["v1_knowledge_answers_get"];
+        put?: never;
+        /**
+         * Add an answer
+         * @description Adds a frequently asked question and the answer the workspace's AI agents should give. It applies from the next call.
+         */
+        post: operations["v1_knowledge_answers_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/knowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List knowledge
+         * @description Lists the documents the workspace's AI agents can look things up in, newest first. Websites are listed by GET /v1/knowledge/websites and question-and-answer pairs by GET /v1/knowledge/answers. `total_results` counts every document, including pages read from websites.
+         */
+        get: operations["v1_knowledge_get"];
+        put?: never;
+        /**
+         * Add knowledge from text
+         * @description Adds a document of plain text the workspace's AI agents can look things up in. It is searchable within a minute or two, once it has been indexed. To read a website instead, use POST /v1/knowledge/websites.
+         */
+        post: operations["v1_knowledge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/knowledge/websites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List knowledge websites
+         * @description Lists the websites the workspace's AI agents learned from, newest first, with each crawl's status and how many documents it produced.
+         */
+        get: operations["v1_knowledge_websites_get"];
+        put?: never;
+        /**
+         * Add knowledge from a website
+         * @description Starts reading a website's pages into knowledge in the background and returns at once with status `pending`. Check GET /v1/knowledge/websites/{id} until the status is `completed` (usually a few minutes). One crawl runs at a time per workspace (409 while another is running), and the workspace holds at most 1,000 documents.
+         */
+        post: operations["v1_knowledge_websites_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/knowledge/websites/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a knowledge website
+         * @description Reports how reading a website is going: its status, pages read so far, and documents made. Poll this after POST /v1/knowledge/websites until the status is `completed`, `failed`, or `cancelled`.
+         */
+        get: operations["v1_knowledge_websites_id_get"];
+        put?: never;
+        post?: never;
+        /**
+         * Remove a knowledge website
+         * @description Permanently removes a website and every knowledge document read from it, stopping the crawl first if it is still running. Agents stop finding those pages on their next lookup.
+         */
+        delete: operations["v1_knowledge_websites_id_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/lead-imports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a lead import
+         * @description Before the import is started: whether the file has been uploaded and what it would bring in. With run_id: whether a started import is still running and what it created. Workspace admins only.
+         */
+        get: operations["v1_lead_imports_id_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/lead-imports/{id}/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run a lead import
+         * @description Imports the uploaded file in the background and returns run_id to follow it. sha256 is the reviewed preview's: a file replaced since is refused. Leads already imported from the same file are left as they are, and no messages are sent. Workspace admins only.
+         */
+        post: operations["v1_lead_imports_id_run_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/lead-imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start a lead import
+         * @description Begins an import of a lead export (CSV) and returns upload_url, the RevDesk page where a signed-in workspace admin uploads the file. Nothing is saved yet. Workspace admins only.
+         */
+        post: operations["v1_lead_imports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/lead-sources/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a lead source
+         * @description One lead source with its health and, for admins, its addresses.
+         */
+        get: operations["v1_lead_sources_id_get"];
+        put?: never;
+        post?: never;
+        /**
+         * Remove a lead source
+         * @description Retires a lead source: its addresses stop accepting leads at once and it leaves the list. Leads it already delivered are kept. Cannot be undone. Workspace admins only.
+         */
+        delete: operations["v1_lead_sources_id_delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Rename or pause a lead source
+         * @description Renames a lead source, or pauses and resumes it. Workspace admins only.
+         */
+        patch: operations["v1_lead_sources_id_patch"];
+        trace?: never;
+    };
+    "/v1/lead-sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List lead sources
+         * @description Every lead source in the workspace with its health and, for admins, the addresses to give the sender: an ADF/XML email address, an ADF post URL and a JSON webhook URL.
+         */
+        get: operations["v1_lead_sources_get"];
+        put?: never;
+        /**
+         * Create a lead source
+         * @description Creates a lead source and returns the addresses to give the sender. It joins the location's running new-lead follow-up when there is one. HubSpot sources and hosted forms are set up in the app.
+         */
+        post: operations["v1_lead_sources_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/mailboxes/{mailboxId}/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get hosted mailbox health
+         * @description Read the latest 1,000 attempts over seven days, controlled inbox placement tests and current limits. Requires a server API key with deliverability:read owned by a current workspace owner or admin. Uses stored observations only. This request cannot send email, run a test or lift a hold.
+         */
+        get: operations["v1_mailboxes_mailboxId_health_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me": {
         parameters: {
             query?: never;
@@ -879,6 +1871,50 @@ export interface paths {
          * @description The identity behind the API key: the user, their organization, and the scopes the key carries. For the organization's plan and footprint, use GET /v1/account.
          */
         get: operations["v1_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/members/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a member
+         * @description Remove someone from the workspace; they lose access right away. Only an owner can remove an owner, an owner can't remove themselves, and the workspace always keeps an owner or admin.
+         */
+        delete: operations["v1_members_user_id_delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Change a member's role
+         * @description Change a workspace member's role to owner, admin, member or sales. Only an owner can make someone an owner or change an owner's role, and the last owner can't be changed.
+         */
+        patch: operations["v1_members_user_id_patch"];
+        trace?: never;
+    };
+    "/v1/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List workspace members
+         * @description List the people in the workspace with their role, access, teams, and when they joined. Page with limit and offset. Pending invitations are at GET /v1/invitations.
+         */
+        get: operations["v1_members_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1220,6 +2256,162 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/optimize/conversions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List conversions for a website test
+         * @description Returns exposure-qualified conversions, newest first, including URL-visit goals. A/B results are the default; use context=shipped for durable shipped-winner outcomes. A/B IDs identify the visitor, variant and goal; recorded corrections increment revision without changing that ID. A null revision means no matching recorded A/B snapshot. A/B entries use retained attribution evidence. Evidence lost before retention was enabled cannot be reconstructed. Unattributed submissions are excluded.
+         */
+        get: operations["v1_optimize_conversions_get"];
+        put?: never;
+        /**
+         * Record a conversion
+         * @description Records a conversion for a test from your own systems (a closed order, a booked appointment, a signed contract) so the results reflect outcomes the tag cannot see. Send the tag's `visitor_id` so the conversion is credited to the arm that visitor saw; a conversion with neither `variant_id` nor a known `visitor_id` is stored but cannot count toward an arm. Identical retries with the same `metadata.order_id` or `Idempotency-Key` reuse the original submission, including when visitor_id is omitted. Reusing a key with different conversion fields returns 409. Recording a submission does not prove attribution.
+         */
+        post: operations["v1_optimize_conversions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/optimize/properties": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List site properties
+         * @description Returns the websites registered to the workspace with their public tag key and whether the tag has been seen on the site. A workspace has one website today.
+         */
+        get: operations["v1_optimize_properties_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/optimize/snippet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the site tag
+         * @description Returns the script tag for the workspace's website. Install it in the head of every page; the property is verified the first time the tag loads from the registered domain.
+         */
+        get: operations["v1_optimize_snippet_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/optimize/tests/{id}/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get website test results
+         * @description Per-variant impressions, conversions, lift, significance, and conversion value, with the current decision and a daily series. Conversion value uses the same qualifying exposures and experiment window as the conversion counts. Results with complete run tracking refresh after five minutes, including shipped tests with delayed events. Legacy shipped totals remain labeled historical snapshots. Measurement history describes tracking coverage, not event-quality certification.
+         */
+        get: operations["v1_optimize_tests_id_results_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/optimize/tests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a website test
+         * @description Returns a single website test with its goal and variants.
+         */
+        get: operations["v1_optimize_tests_id_get"];
+        put?: never;
+        post?: never;
+        /**
+         * Archive a website test
+         * @description Archives a test. A running test stops serving its variants; results and shipped changes are kept. Tests are never hard deleted.
+         */
+        delete: operations["v1_optimize_tests_id_delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update a website test
+         * @description Changes a test's name, hypothesis, page, or traffic split, and starts or pauses it through `status`. Fields left out are unchanged. Shipped and archived tests cannot be edited.
+         */
+        patch: operations["v1_optimize_tests_id_patch"];
+        trace?: never;
+    };
+    "/v1/optimize/tests/{id}/ship": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ship a website test
+         * @description Makes a variant permanent for every visitor of the page and retires the test. Send `{}` to ship the recorded winner, or `variant_id` to choose. A running test is completed first.
+         */
+        post: operations["v1_optimize_tests_id_ship_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/optimize/tests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List website tests
+         * @description Returns the workspace's website tests, newest first. Filter by `status` and page with `limit` and `offset`. `property_id` is optional while a workspace has one website.
+         */
+        get: operations["v1_optimize_tests_get"];
+        put?: never;
+        /**
+         * Create a website test
+         * @description Creates a test on one page with a control plus the variants you send. Each variant is a list of DOM operations (text, attributes, classes, inline style, hide, link targets) applied by the tag. Pass a `goal` to create one or `goal_id` to reuse one. With `start: true` the test begins immediately; otherwise it is saved as a draft.
+         */
+        post: operations["v1_optimize_tests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/phone-numbers/{id}/cnam-status": {
         parameters: {
             query?: never;
@@ -1229,7 +2421,7 @@ export interface paths {
         };
         /**
          * Check live CNAM status
-         * @description Queries the carrier for the current CNAM status. If the carrier reports CNAM as enabled and the database status is still PENDING, it is automatically promoted to APPROVED.
+         * @description Queries the carrier for the current CNAM status. A pending name is promoted to APPROVED only when the carrier reports that same name as enabled.
          */
         get: operations["v1_phone_numbers_id_cnam_status_get"];
         put?: never;
@@ -1256,7 +2448,7 @@ export interface paths {
         post?: never;
         /**
          * Release a phone number
-         * @description Releases the phone number from the carrier, cancels the Stripe subscription line item, deletes associated call data and recordings, and removes the database record.
+         * @description Releases the phone number from the carrier, cancels the Stripe subscription line item, deletes associated call data and recordings, and removes the database record. Workspace admins only.
          */
         delete: operations["v1_phone_numbers_id_delete"];
         options?: never;
@@ -1287,7 +2479,7 @@ export interface paths {
         head?: never;
         /**
          * Set a number's SMS auto-reply override
-         * @description Creates or updates a per-number SMS auto-reply override, taking precedence over the workspace setting. Set `auto_reply_enabled: false` for one-way SMS on this number only.
+         * @description Creates or updates a per-number SMS auto-reply override, taking precedence over the workspace setting. Set `auto_reply_enabled: false` for one-way SMS on this number only. Needs permission to change the workspace's messaging settings.
          */
         patch: operations["v1_phone_numbers_id_sms_config_patch"];
         trace?: never;
@@ -1356,6 +2548,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/reports/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a performance summary
+         * @description How the workspace did over a date range, with the same days before it for comparison: sales, new opportunities, appointments and visits; how fast new leads were answered; and calls, texts, emails and results. Defaults to this month to date. The same figures as the Monday report email.
+         */
+        get: operations["v1_reports_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/room-token/rejoin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rejoin an active minute-funded trial call
+         * @description Reissues a browser join token for an existing minute-funded trial call using its original API credential, caller and destination. Requires a verified active phone connection and remaining reserved time. Does not dial, create a room, reserve more minutes or extend the call. Each request rechecks current call state, including when an Idempotency-Key is supplied. Historical and paid calls do not use this endpoint.
+         */
+        post: operations["v1_room_token_rejoin_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/room-token": {
         parameters: {
             query?: never;
@@ -1367,13 +2599,37 @@ export interface paths {
         put?: never;
         /**
          * Issue a room-join token for private browser calling
-         * @description Issues a single-call token for browser calling where RevDesk places the call and your browser joins it. You provide a caller ID (from_number, which must be a number you own) and a destination (to_number); RevDesk dials the destination and returns a token your browser uses to join the live call and talk through the mic. Nothing about the underlying network is exposed to the browser. The connection runs entirely on RevDesk's own infrastructure. Pass the returned token and room_url to the RevDesk browser SDK (@revdesk/webrtc) to join.
+         * @description Issues a single-call token for browser calling where RevDesk places the call and your browser joins it. You provide a caller ID (from_number, which must be a number you own) and a destination (to_number); RevDesk dials the destination and returns a token your browser uses to join the live call and talk through the mic. Nothing about the underlying network is exposed to the browser. The connection runs entirely on RevDesk's own infrastructure. Pass the returned token and room_url to the RevDesk browser SDK (@revdesk/webrtc) to join. Minute-funded premium trials require a UUID Idempotency-Key header and return maximum_call_seconds, the reserved duration ceiling. Reuse the key for retries of the same call; an uncertain attempt must not be submitted as a new call. Retries only replay an unexpired join token. An expired token returns HTTP 409 with room_token_replay_unavailable and does not place another call.
          */
         post: operations["v1_room_token_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/routing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get lead routing
+         * @description Show who picks up new leads and follow-ups: the workspace rule (shared queue or round robin), any per-team rules, the fallback person, and the people who can be put in a rule.
+         */
+        get: operations["v1_routing_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change lead routing
+         * @description Change who picks up new leads and follow-ups. Send only what changes: the mode, the reps, whether returning customers go back to their rep, the response time, or the fallback person. Add team_id to change one team's rule. Owners and admins only.
+         */
+        patch: operations["v1_routing_patch"];
         trace?: never;
     };
     "/v1/sandbox": {
@@ -1400,6 +2656,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/settings/features": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Turn workspace features on or off
+         * @description Turn RevDesk CRM, Outreach, Bookings or Marketing on or off, or switch the workspace between the full experience and agents only. This shows or hides those screens for the whole team; leads, calls and texts keep working. Workspace admins only.
+         */
+        patch: operations["v1_settings_features_patch"];
+        trace?: never;
+    };
+    "/v1/settings/open-hours": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set open hours
+         * @description Replace the workspace's weekly open hours, read in the workspace time zone. Customer-facing: they decide when calls and texts are handled as after hours. A store with its own Sales team hours keeps those. Workspace admins only.
+         */
+        put: operations["v1_settings_open_hours_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get workspace settings
+         * @description Read the workspace's business profile (name, website, description, service area, time zone, address), its open hours and which RevDesk features are turned on.
+         */
+        get: operations["v1_settings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update workspace settings
+         * @description Change the business name, time zone, week start, website, business description or service area. Customer-facing: the name appears on booking pages and messages, and AI agents start using the new website, description and service area on their next call or text. Workspace admins only.
+         */
+        patch: operations["v1_settings_patch"];
+        trace?: never;
+    };
     "/v1/sms/config": {
         parameters: {
             query?: never;
@@ -1419,7 +2739,7 @@ export interface paths {
         head?: never;
         /**
          * Update workspace SMS auto-reply settings
-         * @description Updates the workspace-wide SMS auto-reply configuration. Set `auto_reply_enabled: false` for one-way SMS (the AI stops auto-responding to inbound texts).
+         * @description Updates the workspace-wide SMS auto-reply configuration. Set `auto_reply_enabled: false` for one-way SMS (the AI stops auto-responding to inbound texts). Needs permission to change the workspace's messaging settings.
          */
         patch: operations["v1_sms_config_patch"];
         trace?: never;
@@ -1536,6 +2856,94 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/titles/{id}/chase": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Chase buyer for a missing document
+         * @description Sends a missing-document request to the deal's buyer from the dealership's real Telnyx SMS number and/or via Resend email, in English or Spanish.
+         */
+        post: operations["v1_titles_id_chase_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/titles/{id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Export Form 130-U PDF, Appendix 5 Packet PDF, Out-of-State 14-312 Packet PDF, or webDEALER CSV
+         * @description Generates a fillable Texas Form 130-U AcroForm PDF, a merged TxDMV Appendix 5 packet PDF, a 50-state Out-of-State Form 14-312 + Destination Cover Sheet PDF, or a 58-column TxDMV webDEALER Appendix 3 CSV.
+         */
+        post: operations["v1_titles_id_export_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/titles/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a deal title packet
+         * @description Returns the full RevBooks title record, county rules, fee estimate, readiness checklist, and TxDMV Appendix 3 validation issues for a deal.
+         */
+        get: operations["v1_titles_id_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update a deal title packet
+         * @description Updates status (e.g. approve & file, mark rejected, resubmit free), ePLATE assignment, emissions VIR verification, or sticker delivery.
+         */
+        patch: operations["v1_titles_id_patch"];
+        trace?: never;
+    };
+    "/v1/titles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List deal title filings
+         * @description Returns the organization's RevBooks title board with county status, ePLATE numbers, and statutory filing deadlines.
+         */
+        get: operations["v1_titles_get"];
+        put?: never;
+        /**
+         * Create or update a deal title filing
+         * @description Initializes or updates a RevBooks title record for a deal in the authenticated organization.
+         */
+        post: operations["v1_titles_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/usage/{phoneId}": {
         parameters: {
             query?: never;
@@ -1611,7 +3019,7 @@ export interface paths {
         put?: never;
         /**
          * Create a webhook subscription
-         * @description Subscribes an https URL to an event type (one of: new_call, call_completed, contact_replied, contact_created, new_appointment, number_purchased, number_released, number_updated, call_no_answer, call_voicemail, call_busy, call_failed, sms_sent, sms_delivered, sms_failed, texting_registration_status_changed, registration_submitted, registration_confirmed, registration_failed, job_started, job_progressed, job_outcome_recorded, job_completed). The response includes the HMAC signing secret used for X-RevDesk-Signature — it is shown once, here, and is not retrievable afterwards.
+         * @description Subscribes an https URL to an event type (one of: new_call, call_completed, contact_replied, contact_created, new_appointment, number_purchased, number_released, number_updated, call_no_answer, call_voicemail, call_busy, call_failed, sms_sent, sms_delivered, sms_failed, texting_registration_status_changed, registration_submitted, registration_confirmed, registration_failed, job_started, job_progressed, job_outcome_recorded, job_completed, optimize.test.created, optimize.test.started, optimize.test.completed, optimize.test.winner, optimize.test.shipped, optimize.conversion.created, optimize.conversion.updated, optimize.conversion.revoked, title.created, title.ready, title.submitted, title.rejected, title.approved). The response includes the HMAC signing secret used for X-RevDesk-Signature — it is shown once, here, and is not retrievable afterwards.
          */
         post: operations["v1_webhook_subscriptions_post"];
         delete?: never;
@@ -1722,6 +3130,215 @@ export interface operations {
                                 own_brand_enterprise: boolean;
                             };
                             is_demo: boolean;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_agents_id_knowledge_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            agent_id: string;
+                            /** @enum {string} */
+                            uses: "all" | "selected";
+                            knowledge: {
+                                /** Format: uuid */
+                                id: string;
+                                title: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_agents_id_knowledge_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    knowledge_ids: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            agent_id: string;
+                            /** @enum {string} */
+                            uses: "all" | "selected";
+                            knowledge: {
+                                /** Format: uuid */
+                                id: string;
+                                title: string;
+                            }[];
                         };
                     };
                 };
@@ -1906,6 +3523,130 @@ export interface operations {
             };
         };
     };
+    v1_agents_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name?: string;
+                    /** Format: uuid */
+                    team_id?: string;
+                    /** @default [] */
+                    starter_playbooks: ("answer_and_route" | "speed_to_lead_callback_ladder" | "sales_assist" | "customer_success" | "re_engage_winback" | "outbound_sdr_outreach" | "recall_outreach" | "warranty_inspection_reminders" | "video_watched_call")[];
+                    /** @default [] */
+                    knowledge_ids: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            enabled: boolean;
+                            /** @enum {string} */
+                            agent_type: "inbound" | "outbound" | "both" | "unassigned";
+                            greeting: string | null;
+                            language: string | null;
+                            voice_id: string | null;
+                            business_name: string | null;
+                            business_description: string | null;
+                            phone_number: {
+                                id: number;
+                                phone_number: string;
+                                provider: string;
+                                is_active: boolean;
+                            } | null;
+                            created_at: string;
+                            updated_at: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     v1_agents_id_get: {
         parameters: {
             query?: never;
@@ -1950,6 +3691,111 @@ export interface operations {
                             } | null;
                             created_at: string;
                             updated_at: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_agents_id_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            /** @constant */
+                            removed: true;
+                            new_default_agent: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
                         };
                     };
                 };
@@ -2148,10 +3994,10 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
-                "Idempotency-Key"?: string;
                 /** @description Optional end-user IPv4 or IPv6 address reported by your server for the browser caller. Stored as client-reported diagnostics, separately from the API request IP; never used for authentication. Raw IPs expire after 30 days. */
                 "X-Revdesk-Caller-IP"?: string;
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
             };
             path: {
                 id: string;
@@ -2290,6 +4136,2438 @@ export interface operations {
                             cursor?: string;
                             total_results?: number;
                             page_size?: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_audiences_get: {
+        parameters: {
+            query: {
+                search?: string;
+                limit: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            description: string | null;
+                            people: number;
+                            callable: number;
+                            textable: number;
+                            emailable: number;
+                            updated_at: string;
+                            url: string;
+                        }[];
+                        meta: {
+                            cursor?: string;
+                            page_size: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_auto_checklist_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @default finance
+                     * @enum {string}
+                     */
+                    deal_type: "cash" | "finance" | "lease";
+                    /**
+                     * @default used
+                     * @enum {string}
+                     */
+                    condition: "new" | "used" | "cpo";
+                    /**
+                     * @default auto
+                     * @enum {string}
+                     */
+                    vehicle_category: "auto" | "motorhome" | "travel_trailer" | "utility_trailer";
+                    /** @default false */
+                    has_trade_in: boolean;
+                    /** @default false */
+                    has_trade_payoff: boolean;
+                    /** @default false */
+                    has_oem_incentives: boolean;
+                    /** @default false */
+                    has_co_buyer: boolean;
+                    /** @default TX */
+                    selling_state: string;
+                    destination_state?: string;
+                    /** @description Optional 5-digit buyer ZIP; resolves destination_state and filing_county automatically. */
+                    zip?: string;
+                    filing_county?: string | null;
+                    empty_weight_lbs?: number | null;
+                    /** @description Optional ISO sale date; computes the 60-day TX HB 718 / destination temp plate clock. */
+                    sale_date?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            summary_label: string;
+                            selling_state: string;
+                            destination_state: string;
+                            filing_county: string | null;
+                            zip: string | null;
+                            zip_ambiguous: boolean;
+                            is_out_of_state: boolean;
+                            total_required: number;
+                            items: {
+                                kind: string;
+                                name: string;
+                                /** @enum {string} */
+                                stage: "desk" | "fi" | "title_vault" | "buyer_action";
+                                /** @enum {string} */
+                                signature_mode: "wet_ink" | "notarized" | "esign_ok" | "copy_ok";
+                                required: boolean;
+                                why: string;
+                                /** @enum {string} */
+                                who_fixes: "sales_desk" | "fi" | "title_clerk" | "buyer";
+                            }[];
+                            stages: {
+                                desk: {
+                                    kind: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    stage: "desk" | "fi" | "title_vault" | "buyer_action";
+                                    /** @enum {string} */
+                                    signature_mode: "wet_ink" | "notarized" | "esign_ok" | "copy_ok";
+                                    required: boolean;
+                                    why: string;
+                                    /** @enum {string} */
+                                    who_fixes: "sales_desk" | "fi" | "title_clerk" | "buyer";
+                                }[];
+                                fi: {
+                                    kind: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    stage: "desk" | "fi" | "title_vault" | "buyer_action";
+                                    /** @enum {string} */
+                                    signature_mode: "wet_ink" | "notarized" | "esign_ok" | "copy_ok";
+                                    required: boolean;
+                                    why: string;
+                                    /** @enum {string} */
+                                    who_fixes: "sales_desk" | "fi" | "title_clerk" | "buyer";
+                                }[];
+                                title_vault: {
+                                    kind: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    stage: "desk" | "fi" | "title_vault" | "buyer_action";
+                                    /** @enum {string} */
+                                    signature_mode: "wet_ink" | "notarized" | "esign_ok" | "copy_ok";
+                                    required: boolean;
+                                    why: string;
+                                    /** @enum {string} */
+                                    who_fixes: "sales_desk" | "fi" | "title_clerk" | "buyer";
+                                }[];
+                                buyer_action: {
+                                    kind: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    stage: "desk" | "fi" | "title_vault" | "buyer_action";
+                                    /** @enum {string} */
+                                    signature_mode: "wet_ink" | "notarized" | "esign_ok" | "copy_ok";
+                                    required: boolean;
+                                    why: string;
+                                    /** @enum {string} */
+                                    who_fixes: "sales_desk" | "fi" | "title_clerk" | "buyer";
+                                }[];
+                            };
+                            plate_clock: {
+                                selling_state: string;
+                                destination_state: string;
+                                plate_days_total: number;
+                                days_elapsed: number;
+                                days_remaining: number;
+                                /** @enum {string} */
+                                urgency: "ok" | "nudge" | "urgent" | "expired";
+                                next_nudge_label: string;
+                                buyer_hurdles: string[];
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_auto_listings_get: {
+        parameters: {
+            query: {
+                organization_id?: string;
+                q?: string;
+                year_min?: number;
+                year_max?: number;
+                make?: string;
+                model?: string;
+                condition?: "NEW" | "USED" | "CPO";
+                rv_class?: "CLASS_A" | "CLASS_B" | "CLASS_C" | "TRAVEL_TRAILER" | "FIFTH_WHEEL" | "TOY_HAULER" | "POPUP" | "TRUCK_CAMPER";
+                min_sleeps?: number;
+                max_length_inches?: number;
+                max_dry_weight_lbs?: number;
+                max_gvwr_lbs?: number;
+                min_slide_outs?: number;
+                price_min_cents?: number;
+                price_max_cents?: number;
+                availability: "available" | "sold" | "removed";
+                limit: number;
+                cursor: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            vin: string;
+                            stock_number: string | null;
+                            title: string | null;
+                            year: number | null;
+                            make: string | null;
+                            model: string | null;
+                            trim: string | null;
+                            body_style: string | null;
+                            condition: string | null;
+                            price_cents: number | null;
+                            msrp_cents: number | null;
+                            mileage: number | null;
+                            exterior_color: string | null;
+                            interior_color: string | null;
+                            rv_class: string | null;
+                            sleeps: number | null;
+                            length_inches: number | null;
+                            slide_outs: number | null;
+                            dry_weight_lbs: number | null;
+                            gvwr_lbs: number | null;
+                            engine: string | null;
+                            transmission: string | null;
+                            drivetrain: string | null;
+                            fuel_type: string | null;
+                            mpg_city: number | null;
+                            mpg_highway: number | null;
+                            days_on_lot: number | null;
+                            availability: string;
+                            vehicle_url: string | null;
+                        }[];
+                        meta: {
+                            cursor: string | null;
+                            page_size: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_auto_specs_vin_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vin: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            vin: string;
+                            year: number | null;
+                            make: string | null;
+                            model: string | null;
+                            trim: string | null;
+                            body_class: string | null;
+                            /** @enum {string} */
+                            vehicle_category: "auto" | "motorhome" | "travel_trailer" | "utility_trailer";
+                            fuel_type: string;
+                            is_ev: boolean;
+                            rv_wmi: {
+                                wmi: string;
+                                manufacturer: string;
+                                brand_group: string;
+                                rv_class_hint: string | null;
+                                chassis_name: string | null;
+                                typical_gvwr_range_lbs: [
+                                    number,
+                                    number
+                                ] | null;
+                            } | null;
+                            weights: {
+                                gvwr_lbs: number | null;
+                                dry_weight_lbs: number | null;
+                                hitch_weight_lbs: number | null;
+                                texas_box11_empty_weight_lbs: number | null;
+                            };
+                            rv_specs: {
+                                rv_class: string | null;
+                                length_inches: number | null;
+                                slide_outs: number | null;
+                                sleeps: number | null;
+                            };
+                            mechanical: {
+                                engine: string | null;
+                                transmission: string | null;
+                                drivetrain: string | null;
+                                mpg_city: number | null;
+                                mpg_highway: number | null;
+                                seats: number | null;
+                            };
+                            msrp_cents: number | null;
+                            corpus_matched: boolean;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_auto_taxes_vin_get: {
+        parameters: {
+            query: {
+                zip?: string;
+                state?: string;
+                county?: string;
+                selling_state: string;
+                sale_price_cents: number;
+                trade_in_cents: number;
+                rebate_cents: number;
+                doc_fee_cents: number;
+                street?: string;
+                city?: string;
+                delivery_mode: "lot_pickup" | "common_carrier";
+                msrp_cents?: number;
+                fair_market_value_cents?: number;
+                model_year?: number;
+                curb_weight_lbs?: number;
+                combined_mpg?: number;
+                is_new: unknown;
+                is_commercial: unknown;
+                plate_transfer: unknown;
+                safety_buffer_cents?: number;
+            };
+            header?: never;
+            path: {
+                vin: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            state: string;
+                            state_name: string;
+                            selling_state: string;
+                            /** @enum {string} */
+                            delivery_mode: "lot_pickup" | "common_carrier";
+                            is_cross_border: boolean;
+                            county: string | null;
+                            city: string | null;
+                            fips: string | null;
+                            place_fips: string | null;
+                            zip: string | null;
+                            zip_ambiguous: boolean;
+                            zip_counties: {
+                                county: string;
+                                fips: string;
+                                share: number;
+                            }[];
+                            /** @enum {string} */
+                            resolution_precision: "address" | "zip4" | "zip" | "county" | "state";
+                            resolver_source: string;
+                            formula_applied: string;
+                            taxable_base_cents: number;
+                            state_sales_tax_cents: number;
+                            state_sales_tax_rate_ppm: number;
+                            single_article_tax_cents: number;
+                            local_tax_cents: number;
+                            local_tax_rate_ppm: number;
+                            local_tax_resolved_by: ("buyer_residence" | "dealer_location") | null;
+                            local_tax_base_cap_cents: number | null;
+                            local_tax_city_layer: boolean;
+                            local_tax_unresolved: boolean;
+                            special_districts: {
+                                code: string;
+                                name: string;
+                                /** @enum {string} */
+                                kind: "county" | "city" | "transit" | "special_district";
+                                rate_ppm: number;
+                            }[];
+                            tax_lines: {
+                                code: string;
+                                kind: string;
+                                label: string;
+                                amount_cents: number;
+                                rate_ppm: number;
+                                taxable_base_cents: number;
+                            }[];
+                            trade_in_credit_applied_cents: number;
+                            /** @enum {string} */
+                            trade_in_credit_kind: "full" | "none" | "capped";
+                            trade_in_credit_cap_cents: number | null;
+                            rebates_taxable: boolean | null;
+                            rebate_credit_applied_cents: number;
+                            doc_fee_cents: number;
+                            doc_fee_cap_cents: number | null;
+                            doc_fee_exceeds_cap: boolean;
+                            title_fee_cents: number;
+                            registration_fee_cents: number;
+                            ad_valorem_fee_cents: number;
+                            wheel_tax_cents: number;
+                            ev_surcharge_cents: number;
+                            registration_lines: {
+                                code: string;
+                                kind: string;
+                                label: string;
+                                amount_cents: number;
+                            }[];
+                            safety_buffer_cents: number;
+                            total_tax_cents: number;
+                            total_government_cents: number;
+                            total_to_collect_with_buffer_cents: number;
+                            reciprocity: {
+                                mode: string;
+                                selling_state_tax_due_cents: number;
+                                buyer_state_credit_cents: number;
+                                buyer_state_net_tax_due_cents: number;
+                                total_combined_tax_cents: number;
+                                exemption_form: string | null;
+                                common_carrier_avoids_origin_tax: boolean;
+                                dealer_collects_destination_tax_recommended: boolean;
+                                summary: string;
+                            };
+                            effective_date: string;
+                            verified_at: string | null;
+                            confidence: {
+                                [key: string]: string;
+                            };
+                            sources: {
+                                label: string;
+                                url: string;
+                            }[];
+                            texas_details: {
+                                county: string;
+                                title_required: boolean;
+                                emissions_vir_required: boolean;
+                                base_registration_cents: number;
+                                local_county_fee_cents: number;
+                                inspection_replacement_fee_cents: number;
+                                emissions_fee_cents: number;
+                                processing_and_texassure_cents: number;
+                                occc_deputy_title_fee_cents: number;
+                                occc_deputy_registration_fee_cents: number;
+                                occc_deputy_total_cents: number;
+                            } | null;
+                            out_of_state_details: {
+                                tx_nonresident_exemption_applies: boolean;
+                                title_form: string;
+                                dmv_agency_name: string;
+                                dmv_portal_url: string;
+                                /** @enum {string} */
+                                recommended_rail: "direct_electronic" | "self_service_packet" | "agency_partner";
+                                direct_electronic_rail: string | null;
+                                fast_facts: {
+                                    id: string;
+                                    label: string;
+                                    /** @enum {string} */
+                                    tone: "amber" | "blue" | "green" | "neutral";
+                                    detail: string;
+                                }[];
+                            } | null;
+                            vehicle: {
+                                vin: string;
+                                year: number | null;
+                                make: string | null;
+                                model: string | null;
+                                trim: string | null;
+                                /** @enum {string} */
+                                vehicle_category: "auto" | "motorhome" | "travel_trailer" | "utility_trailer" | "commercial_truck";
+                                fuel_type: string;
+                                gvwr_lbs: number | null;
+                                is_ev: boolean;
+                            } | null;
+                            notes: string[];
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_auto_taxes_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Optional street address for exact special taxing district resolution (CA CDTFA, CO SUTS, WA DOR, Census TIGER). */
+                    street?: string;
+                    /** @description Optional buyer registration city for municipal & special-district tax resolution. */
+                    city?: string;
+                    /** @description 5-digit or ZIP+4 buyer registration postal code; resolves state, county, and FIPS. */
+                    zip?: string;
+                    /** @description 2-letter destination state (e.g. TX, FL, CA). Required when zip is omitted. */
+                    state?: string;
+                    /** @description Optional destination county override (useful when a ZIP spans multiple counties). */
+                    county?: string;
+                    /** @description Optional 17-character VIN; auto-populates vehicle_category, fuel_type, gvwr_lbs, and model_year. */
+                    vin?: string;
+                    /**
+                     * @description 2-letter state where the dealership is located (defaults to TX).
+                     * @default TX
+                     */
+                    selling_state: string;
+                    /**
+                     * @description Delivery mode for 51x51 cross-border reciprocity (lot_pickup vs interstate common_carrier).
+                     * @default lot_pickup
+                     * @enum {string}
+                     */
+                    delivery_mode: "lot_pickup" | "common_carrier";
+                    /** @description Vehicle selling price in cents. */
+                    sale_price_cents: number;
+                    /** @description Optional original MSRP in cents (used for value x age ad valorem states like CO, WA, AZ, NV, MN). */
+                    msrp_cents?: number;
+                    /** @description Optional state DOR Fair Market Value in cents (used by GA 7% TAVT when higher than contract price). */
+                    fair_market_value_cents?: number;
+                    /**
+                     * @description Trade-in allowance in cents.
+                     * @default 0
+                     */
+                    trade_in_cents: number;
+                    /**
+                     * @description Manufacturer rebate in cents.
+                     * @default 0
+                     */
+                    rebate_cents: number;
+                    /**
+                     * @description Dealer documentary fee in cents.
+                     * @default 0
+                     */
+                    doc_fee_cents: number;
+                    /**
+                     * @description True for brand-new vehicles; false for used or CPO.
+                     * @default false
+                     */
+                    is_new: boolean;
+                    model_year?: number;
+                    /**
+                     * @description Vehicle category (auto-inferred from VIN / RV WMI when provided).
+                     * @enum {string}
+                     */
+                    vehicle_category?: "auto" | "motorhome" | "travel_trailer" | "utility_trailer" | "commercial_truck";
+                    /**
+                     * @description Fuel type (auto-inferred from VIN when provided).
+                     * @enum {string}
+                     */
+                    fuel_type?: "gas" | "diesel" | "electric" | "hybrid" | "phev" | "none";
+                    /** @description Gross Vehicle Weight Rating in lbs (auto-inferred from VIN when provided). */
+                    gvwr_lbs?: number;
+                    /** @description Empty / unladen curb weight in lbs (used by DC excise and weight registration states). */
+                    curb_weight_lbs?: number;
+                    combined_mpg?: number;
+                    /** @default false */
+                    is_commercial: boolean;
+                    /**
+                     * @description True when transferring an existing plate in destination state (e.g., waives FL $225 initial reg).
+                     * @default false
+                     */
+                    plate_transfer: boolean;
+                    /** @description Optional out-of-state fee safety buffer override in cents. */
+                    safety_buffer_cents?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            state: string;
+                            state_name: string;
+                            selling_state: string;
+                            /** @enum {string} */
+                            delivery_mode: "lot_pickup" | "common_carrier";
+                            is_cross_border: boolean;
+                            county: string | null;
+                            city: string | null;
+                            fips: string | null;
+                            place_fips: string | null;
+                            zip: string | null;
+                            zip_ambiguous: boolean;
+                            zip_counties: {
+                                county: string;
+                                fips: string;
+                                share: number;
+                            }[];
+                            /** @enum {string} */
+                            resolution_precision: "address" | "zip4" | "zip" | "county" | "state";
+                            resolver_source: string;
+                            formula_applied: string;
+                            taxable_base_cents: number;
+                            state_sales_tax_cents: number;
+                            state_sales_tax_rate_ppm: number;
+                            single_article_tax_cents: number;
+                            local_tax_cents: number;
+                            local_tax_rate_ppm: number;
+                            local_tax_resolved_by: ("buyer_residence" | "dealer_location") | null;
+                            local_tax_base_cap_cents: number | null;
+                            local_tax_city_layer: boolean;
+                            local_tax_unresolved: boolean;
+                            special_districts: {
+                                code: string;
+                                name: string;
+                                /** @enum {string} */
+                                kind: "county" | "city" | "transit" | "special_district";
+                                rate_ppm: number;
+                            }[];
+                            tax_lines: {
+                                code: string;
+                                kind: string;
+                                label: string;
+                                amount_cents: number;
+                                rate_ppm: number;
+                                taxable_base_cents: number;
+                            }[];
+                            trade_in_credit_applied_cents: number;
+                            /** @enum {string} */
+                            trade_in_credit_kind: "full" | "none" | "capped";
+                            trade_in_credit_cap_cents: number | null;
+                            rebates_taxable: boolean | null;
+                            rebate_credit_applied_cents: number;
+                            doc_fee_cents: number;
+                            doc_fee_cap_cents: number | null;
+                            doc_fee_exceeds_cap: boolean;
+                            title_fee_cents: number;
+                            registration_fee_cents: number;
+                            ad_valorem_fee_cents: number;
+                            wheel_tax_cents: number;
+                            ev_surcharge_cents: number;
+                            registration_lines: {
+                                code: string;
+                                kind: string;
+                                label: string;
+                                amount_cents: number;
+                            }[];
+                            safety_buffer_cents: number;
+                            total_tax_cents: number;
+                            total_government_cents: number;
+                            total_to_collect_with_buffer_cents: number;
+                            reciprocity: {
+                                mode: string;
+                                selling_state_tax_due_cents: number;
+                                buyer_state_credit_cents: number;
+                                buyer_state_net_tax_due_cents: number;
+                                total_combined_tax_cents: number;
+                                exemption_form: string | null;
+                                common_carrier_avoids_origin_tax: boolean;
+                                dealer_collects_destination_tax_recommended: boolean;
+                                summary: string;
+                            };
+                            effective_date: string;
+                            verified_at: string | null;
+                            confidence: {
+                                [key: string]: string;
+                            };
+                            sources: {
+                                label: string;
+                                url: string;
+                            }[];
+                            texas_details: {
+                                county: string;
+                                title_required: boolean;
+                                emissions_vir_required: boolean;
+                                base_registration_cents: number;
+                                local_county_fee_cents: number;
+                                inspection_replacement_fee_cents: number;
+                                emissions_fee_cents: number;
+                                processing_and_texassure_cents: number;
+                                occc_deputy_title_fee_cents: number;
+                                occc_deputy_registration_fee_cents: number;
+                                occc_deputy_total_cents: number;
+                            } | null;
+                            out_of_state_details: {
+                                tx_nonresident_exemption_applies: boolean;
+                                title_form: string;
+                                dmv_agency_name: string;
+                                dmv_portal_url: string;
+                                /** @enum {string} */
+                                recommended_rail: "direct_electronic" | "self_service_packet" | "agency_partner";
+                                direct_electronic_rail: string | null;
+                                fast_facts: {
+                                    id: string;
+                                    label: string;
+                                    /** @enum {string} */
+                                    tone: "amber" | "blue" | "green" | "neutral";
+                                    detail: string;
+                                }[];
+                            } | null;
+                            vehicle: {
+                                vin: string;
+                                year: number | null;
+                                make: string | null;
+                                model: string | null;
+                                trim: string | null;
+                                /** @enum {string} */
+                                vehicle_category: "auto" | "motorhome" | "travel_trailer" | "utility_trailer" | "commercial_truck";
+                                fuel_type: string;
+                                gvwr_lbs: number | null;
+                                is_ev: boolean;
+                            } | null;
+                            notes: string[];
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_auto_values_vin_get: {
+        parameters: {
+            query?: {
+                mileage?: number;
+                zip?: string;
+                condition?: "NEW" | "USED" | "CPO";
+            };
+            header?: never;
+            path: {
+                vin: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            vin: string;
+                            year: number | null;
+                            make: string | null;
+                            model: string | null;
+                            trim: string | null;
+                            market_comps: {
+                                sample_size: number;
+                                p10_cents: number | null;
+                                p25_cents: number | null;
+                                median_cents: number | null;
+                                p75_cents: number | null;
+                                p90_cents: number | null;
+                                avg_price_cents: number | null;
+                                avg_msrp_cents: number | null;
+                                avg_mileage: number | null;
+                                avg_days_on_lot: number | null;
+                                mileage_adjusted_retail_cents: number | null;
+                            };
+                            book_values: {
+                                provider: string;
+                                as_of_date: string;
+                                wholesale_cents: number | null;
+                                trade_in_rough_cents: number | null;
+                                trade_in_average_cents: number | null;
+                                trade_in_clean_cents: number | null;
+                                retail_cents: number | null;
+                                msrp_cents: number | null;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_auto_vin_vin_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vin: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            vin: string;
+                            year: number | null;
+                            make: string | null;
+                            model: string | null;
+                            trim: string | null;
+                            body_class: string | null;
+                            vehicle_type: string | null;
+                            gvwr_lbs: number | null;
+                            empty_weight_lbs: number | null;
+                            /** @enum {string} */
+                            fuel_type: "gas" | "diesel" | "electric" | "hybrid" | "other" | "none";
+                            is_ev: boolean;
+                            /** @enum {string} */
+                            vehicle_category: "auto" | "motorhome" | "travel_trailer" | "utility_trailer";
+                            texas_box11_empty_weight_lbs: number | null;
+                            texas_light_trailer_exempt: boolean;
+                            rv_wmi: {
+                                wmi: string;
+                                manufacturer: string;
+                                brand_group: string;
+                                rv_class_hint: string | null;
+                                chassis_name: string | null;
+                                typical_gvwr_range_lbs: [
+                                    number,
+                                    number
+                                ] | null;
+                            } | null;
+                            open_recalls: {
+                                campaign_number: string;
+                                component: string | null;
+                                summary: string | null;
+                                consequence: string | null;
+                                remedy: string | null;
+                                report_received_date: string | null;
+                            }[];
+                            /** @enum {string} */
+                            recalls_status: "ok" | "unavailable" | "skipped";
+                            cached: boolean;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_booking_hours_id_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            time_zone: string;
+                            weekly_hours: {
+                                days: ("sunday" | "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday")[];
+                                start_time: string;
+                                end_time: string;
+                            }[];
+                            date_overrides: {
+                                date: string;
+                                closed: boolean;
+                                start_time: string | null;
+                                end_time: string | null;
+                            }[];
+                            booking_options_using: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_booking_hours_id_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    /** @description IANA time zone the hours are read in, e.g. America/Chicago */
+                    time_zone: unknown;
+                    /** @default [] */
+                    weekly_hours: {
+                        /** @description Weekdays these hours apply to */
+                        days: ("sunday" | "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday")[];
+                        /** @description Opening time, 24-hour HH:MM */
+                        start_time: string;
+                        /** @description Closing time, 24-hour HH:MM, after start_time */
+                        end_time: string;
+                    }[];
+                    /** @default [] */
+                    date_overrides: {
+                        /**
+                         * Format: date
+                         * @description The date, YYYY-MM-DD
+                         */
+                        date: string;
+                        /** @description Hours that day; leave both times out to close the whole day */
+                        start_time?: string;
+                        end_time?: string;
+                    }[];
+                    /**
+                     * @description Must be true when booking options already use this schedule; their bookable times change at once
+                     * @default false
+                     */
+                    apply_to_booking_options_in_use: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            time_zone: string;
+                            weekly_hours: {
+                                days: ("sunday" | "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday")[];
+                                start_time: string;
+                                end_time: string;
+                            }[];
+                            date_overrides: {
+                                date: string;
+                                closed: boolean;
+                                start_time: string | null;
+                                end_time: string | null;
+                            }[];
+                            booking_options_using: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_booking_hours_id_delete: {
+        parameters: {
+            query?: {
+                remove_from_booking_options?: "true" | "false";
+            };
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @constant */
+                            deleted: true;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_booking_hours_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            time_zone: string;
+                            weekly_hours: {
+                                days: ("sunday" | "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday")[];
+                                start_time: string;
+                                end_time: string;
+                            }[];
+                            date_overrides: {
+                                date: string;
+                                closed: boolean;
+                                start_time: string | null;
+                                end_time: string | null;
+                            }[];
+                            booking_options_using: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_booking_hours_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    /** @description IANA time zone the hours are read in, e.g. America/Chicago */
+                    time_zone: unknown;
+                    /** @default [] */
+                    weekly_hours: {
+                        /** @description Weekdays these hours apply to */
+                        days: ("sunday" | "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday")[];
+                        /** @description Opening time, 24-hour HH:MM */
+                        start_time: string;
+                        /** @description Closing time, 24-hour HH:MM, after start_time */
+                        end_time: string;
+                    }[];
+                    /** @default [] */
+                    date_overrides: {
+                        /**
+                         * Format: date
+                         * @description The date, YYYY-MM-DD
+                         */
+                        date: string;
+                        /** @description Hours that day; leave both times out to close the whole day */
+                        start_time?: string;
+                        end_time?: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            time_zone: string;
+                            weekly_hours: {
+                                days: ("sunday" | "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday")[];
+                                start_time: string;
+                                end_time: string;
+                            }[];
+                            date_overrides: {
+                                date: string;
+                                closed: boolean;
+                                start_time: string | null;
+                                end_time: string | null;
+                            }[];
+                            booking_options_using: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_booking_options_id_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Booking-hours id from GET /v1/booking-hours, or null to follow the hosts' own availability */
+                    booking_hours_id: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            title: string;
+                            slug: string;
+                            length_minutes: number;
+                            hidden: boolean;
+                            team_id: string | null;
+                            booking_hours_id: string | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_booking_options_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            title: string;
+                            slug: string;
+                            length_minutes: number;
+                            hidden: boolean;
+                            team_id: string | null;
+                            booking_hours_id: string | null;
+                        }[];
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_calendars_destination_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description A connection's `integration` from GET /v1/calendars */
+                    integration: string;
+                    /** @description A calendar's `external_id` from GET /v1/calendars */
+                    external_id: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            integration: string;
+                            external_id: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_calendars_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            connections: {
+                                /** @description App slug, e.g. google-calendar */
+                                provider: string;
+                                provider_name: string;
+                                /** @description Pass this as `integration` to PUT /v1/calendars/destination */
+                                integration: string;
+                                account_email: string | null;
+                                /** @description Set when RevDesk can't read this connection; reconnect it */
+                                error: string | null;
+                                calendars: {
+                                    external_id: string;
+                                    name: string | null;
+                                    email: string | null;
+                                    primary: boolean;
+                                    read_only: boolean;
+                                    checked_for_conflicts: boolean;
+                                    receives_bookings: boolean;
+                                }[];
+                            }[];
+                            /** @description Where new bookings for this user are added */
+                            destination_calendar: {
+                                integration: string;
+                                external_id: string;
+                                name: string | null;
+                                email: string | null;
+                            } | null;
+                            /**
+                             * Format: uri
+                             * @description RevDesk page where the user connects or reconnects a calendar
+                             */
+                            connect_url: string;
+                            available_providers: {
+                                provider: string;
+                                name: string;
+                                /** Format: uri */
+                                connect_url: string;
+                            }[];
                         };
                     };
                 };
@@ -6332,7 +10610,9 @@ export interface operations {
     };
     v1_calls_id_hangup_post: {
         parameters: {
-            query?: never;
+            query: {
+                mode: "hangup" | "cancel_setup" | "setup_failed";
+            };
             header?: {
                 /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
                 "Idempotency-Key"?: string;
@@ -6456,6 +10736,10 @@ export interface operations {
                             direction: string | null;
                             from_number: string | null;
                             to_number: string | null;
+                            created_at: string;
+                            failure_code: string | null;
+                            failure_category: string | null;
+                            disconnection_reason: string | null;
                             started_at: string | null;
                             ended_at: string | null;
                             duration_seconds: number | null;
@@ -6467,19 +10751,6 @@ export interface operations {
                             has_transcript: boolean;
                             source: string | null;
                             client_name: string | null;
-                            client_label: string | null;
-                            credential_type: string | null;
-                            test_result: {
-                                /** @enum {string} */
-                                outcome: "BUSINESS_NAME" | "LOCATION" | "NUMBER_ONLY" | "SPAM" | "NO_CALL";
-                                observed_label: string;
-                                recorded_at: string;
-                                callback_verified: boolean;
-                            } | null;
-                            created_at: string;
-                            failure_code: string | null;
-                            failure_category: string | null;
-                            disconnection_reason: string | null;
                             network: {
                                 /** Format: date-time */
                                 capturedAt: string;
@@ -6505,6 +10776,15 @@ export interface operations {
                                     kind: "app" | "api";
                                     userId: string | null;
                                 } | null;
+                            } | null;
+                            client_label: string | null;
+                            credential_type: string | null;
+                            test_result: {
+                                /** @enum {string} */
+                                outcome: "BUSINESS_NAME" | "LOCATION" | "NUMBER_ONLY" | "SPAM" | "NO_CALL";
+                                observed_label: string;
+                                recorded_at: string;
+                                callback_verified: boolean;
                             } | null;
                         };
                     };
@@ -6844,6 +11124,14 @@ export interface operations {
                             evidence_state: string;
                             health_warning: string | null;
                             recommended_action: string;
+                        } | {
+                            call_id: string;
+                            from_number: string;
+                            to_number: string;
+                            /** @constant */
+                            status: "captured";
+                            /** @constant */
+                            simulated: true;
                         };
                     };
                 };
@@ -6944,6 +11232,11 @@ export interface operations {
                             direction: string;
                             from_number: string;
                             to_number: string;
+                            created_at: string;
+                            user_id: string | null;
+                            failure_code: string | null;
+                            failure_category: string | null;
+                            disconnection_reason: string | null;
                             started_at: string | null;
                             ended_at: string | null;
                             duration_seconds: number | null;
@@ -6953,20 +11246,6 @@ export interface operations {
                             has_transcript: boolean;
                             source: string | null;
                             client_name: string | null;
-                            client_label: string | null;
-                            credential_type: string | null;
-                            test_result: {
-                                /** @enum {string} */
-                                outcome: "BUSINESS_NAME" | "LOCATION" | "NUMBER_ONLY" | "SPAM" | "NO_CALL";
-                                observed_label: string;
-                                recorded_at: string;
-                                callback_verified: boolean;
-                            } | null;
-                            created_at: string;
-                            user_id: string | null;
-                            failure_code: string | null;
-                            failure_category: string | null;
-                            disconnection_reason: string | null;
                             network: {
                                 /** Format: date-time */
                                 capturedAt: string;
@@ -6992,6 +11271,15 @@ export interface operations {
                                     kind: "app" | "api";
                                     userId: string | null;
                                 } | null;
+                            } | null;
+                            client_label: string | null;
+                            credential_type: string | null;
+                            test_result: {
+                                /** @enum {string} */
+                                outcome: "BUSINESS_NAME" | "LOCATION" | "NUMBER_ONLY" | "SPAM" | "NO_CALL";
+                                observed_label: string;
+                                recorded_at: string;
+                                callback_verified: boolean;
                             } | null;
                         }[];
                         meta: {
@@ -7105,6 +11393,2201 @@ export interface operations {
                             call_id: string;
                             contact_id: string;
                             status: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_id_enroll_preview_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description This endpoint revalidates current state on every request and does not replay cached responses. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Contact phone number (E.164 or national) */
+                    phone?: string;
+                    /**
+                     * Format: email
+                     * @description Contact email address
+                     */
+                    email?: string;
+                    /** @description First name */
+                    first_name?: string;
+                    /** @description Last name */
+                    last_name?: string;
+                    /** @description Full name (overrides first_name + last_name) */
+                    name?: string;
+                    /** @description ISO-2 country hint for phone normalization (default US) */
+                    country?: string;
+                    /**
+                     * @description Buying signal reported by your application. The campaign determines the follow-up.
+                     * @enum {string}
+                     */
+                    signal?: "pricing_revisited" | "email_link_clicked" | "quote_reopened" | "video_watched" | "price_dropped";
+                    /** @description Custom {{variable}} values interpolated into this contact's email, text, and call steps */
+                    variables?: {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            campaign_id: string;
+                            signal: ("pricing_revisited" | "email_link_clicked" | "quote_reopened" | "video_watched" | "price_dropped") | null;
+                            /** @enum {string} */
+                            status: "would_enroll" | "already_enrolled";
+                            would_trigger_planning: boolean;
+                            first_step: {
+                                /** @enum {string} */
+                                channel: "SMS" | "CALL" | "EMAIL";
+                                delay_hours: number;
+                            } | null;
+                            /** @constant */
+                            performed: false;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_id_enroll_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Contact phone number (E.164 or national) */
+                    phone?: string;
+                    /**
+                     * Format: email
+                     * @description Contact email address
+                     */
+                    email?: string;
+                    /** @description First name */
+                    first_name?: string;
+                    /** @description Last name */
+                    last_name?: string;
+                    /** @description Full name (overrides first_name + last_name) */
+                    name?: string;
+                    /** @description ISO-2 country hint for phone normalization (default US) */
+                    country?: string;
+                    /**
+                     * @description Buying signal reported by your application. The campaign determines the follow-up.
+                     * @enum {string}
+                     */
+                    signal?: "pricing_revisited" | "email_link_clicked" | "quote_reopened" | "video_watched" | "price_dropped";
+                    /** @description Custom {{variable}} values interpolated into this contact's email, text, and call steps */
+                    variables?: {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            campaign_id: string;
+                            contact_id: string;
+                            contact_created: boolean;
+                            enrollment_id: string | null;
+                            /** @enum {string} */
+                            status: "enrolled" | "already_enrolled" | "skipped";
+                            triggered: boolean;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_id_pause_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            goal: string | null;
+                            /**
+                             * @description draft and scheduled have contacted nobody; running is reaching people; finished is closed
+                             * @enum {string}
+                             */
+                            state: "draft" | "scheduled" | "running" | "paused" | "finished";
+                            /** @description Each step's channel, in order */
+                            touchpoints: ("CALL" | "SMS" | "EMAIL")[];
+                            /** @description Days from the first touchpoint to the last */
+                            span_days: number;
+                            agent: {
+                                id: string;
+                                name: string | null;
+                            } | null;
+                            /** @description People on the campaign: the number it reaches when started */
+                            people: number;
+                            people_in_progress: number;
+                            people_reached_goal: number;
+                            /** @description The lead source whose new leads join this campaign on their own, when it has one */
+                            new_leads_from: string | null;
+                            review_mode: ("review_each" | "review_first" | "auto_send") | null;
+                            /** @description Messages waiting for a person to approve them */
+                            pending_reviews: number;
+                            scheduled_start_at: string | null;
+                            last_activity_at: string;
+                            created_at: string;
+                            /** @description The campaign's page in RevDesk */
+                            url: string;
+                            steps: {
+                                channel: string;
+                                delay_hours: number;
+                                subject: string | null;
+                                message: string | null;
+                                /** @description People who have been sent this step */
+                                sent: number;
+                                /** @description People waiting for this step */
+                                waiting: number;
+                            }[];
+                            results: {
+                                touchpoints_sent: number;
+                                calls: number;
+                                calls_connected: number;
+                                voicemails: number;
+                                texts_sent: number;
+                                emails_sent: number;
+                                replies: number;
+                                qualified: number;
+                                booked: number;
+                                talk_minutes: number;
+                                people: {
+                                    following_up: number;
+                                    nurturing: number;
+                                    talking_with_agent: number;
+                                    with_a_person: number;
+                                    reached_goal: number;
+                                    talked_then_quiet: number;
+                                    never_answered: number;
+                                };
+                            } | null;
+                            /** @description People the campaign began working when it started */
+                            people_started: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_id_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            goal: string | null;
+                            /**
+                             * @description draft and scheduled have contacted nobody; running is reaching people; finished is closed
+                             * @enum {string}
+                             */
+                            state: "draft" | "scheduled" | "running" | "paused" | "finished";
+                            /** @description Each step's channel, in order */
+                            touchpoints: ("CALL" | "SMS" | "EMAIL")[];
+                            /** @description Days from the first touchpoint to the last */
+                            span_days: number;
+                            agent: {
+                                id: string;
+                                name: string | null;
+                            } | null;
+                            /** @description People on the campaign: the number it reaches when started */
+                            people: number;
+                            people_in_progress: number;
+                            people_reached_goal: number;
+                            /** @description The lead source whose new leads join this campaign on their own, when it has one */
+                            new_leads_from: string | null;
+                            review_mode: ("review_each" | "review_first" | "auto_send") | null;
+                            /** @description Messages waiting for a person to approve them */
+                            pending_reviews: number;
+                            scheduled_start_at: string | null;
+                            last_activity_at: string;
+                            created_at: string;
+                            /** @description The campaign's page in RevDesk */
+                            url: string;
+                            steps: {
+                                channel: string;
+                                delay_hours: number;
+                                subject: string | null;
+                                message: string | null;
+                                /** @description People who have been sent this step */
+                                sent: number;
+                                /** @description People waiting for this step */
+                                waiting: number;
+                            }[];
+                            results: {
+                                touchpoints_sent: number;
+                                calls: number;
+                                calls_connected: number;
+                                voicemails: number;
+                                texts_sent: number;
+                                emails_sent: number;
+                                replies: number;
+                                qualified: number;
+                                booked: number;
+                                talk_minutes: number;
+                                people: {
+                                    following_up: number;
+                                    nurturing: number;
+                                    talking_with_agent: number;
+                                    with_a_person: number;
+                                    reached_goal: number;
+                                    talked_then_quiet: number;
+                                    never_answered: number;
+                                };
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_id_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name?: string;
+                    goal?: string;
+                    agent_id?: string | null;
+                    /** @enum {string} */
+                    review_mode?: "review_each" | "review_first" | "auto_send";
+                    scheduled_start_at?: string | null;
+                    steps?: {
+                        /** @enum {string} */
+                        channel: "CALL" | "SMS" | "EMAIL";
+                        /** @default 0 */
+                        delay_hours: number;
+                        message?: string;
+                        subject?: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            goal: string | null;
+                            /**
+                             * @description draft and scheduled have contacted nobody; running is reaching people; finished is closed
+                             * @enum {string}
+                             */
+                            state: "draft" | "scheduled" | "running" | "paused" | "finished";
+                            /** @description Each step's channel, in order */
+                            touchpoints: ("CALL" | "SMS" | "EMAIL")[];
+                            /** @description Days from the first touchpoint to the last */
+                            span_days: number;
+                            agent: {
+                                id: string;
+                                name: string | null;
+                            } | null;
+                            /** @description People on the campaign: the number it reaches when started */
+                            people: number;
+                            people_in_progress: number;
+                            people_reached_goal: number;
+                            /** @description The lead source whose new leads join this campaign on their own, when it has one */
+                            new_leads_from: string | null;
+                            review_mode: ("review_each" | "review_first" | "auto_send") | null;
+                            /** @description Messages waiting for a person to approve them */
+                            pending_reviews: number;
+                            scheduled_start_at: string | null;
+                            last_activity_at: string;
+                            created_at: string;
+                            /** @description The campaign's page in RevDesk */
+                            url: string;
+                            steps: {
+                                channel: string;
+                                delay_hours: number;
+                                subject: string | null;
+                                message: string | null;
+                                /** @description People who have been sent this step */
+                                sent: number;
+                                /** @description People waiting for this step */
+                                waiting: number;
+                            }[];
+                            results: {
+                                touchpoints_sent: number;
+                                calls: number;
+                                calls_connected: number;
+                                voicemails: number;
+                                texts_sent: number;
+                                emails_sent: number;
+                                replies: number;
+                                qualified: number;
+                                booked: number;
+                                talk_minutes: number;
+                                people: {
+                                    following_up: number;
+                                    nurturing: number;
+                                    talking_with_agent: number;
+                                    with_a_person: number;
+                                    reached_goal: number;
+                                    talked_then_quiet: number;
+                                    never_answered: number;
+                                };
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_id_start_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            goal: string | null;
+                            /**
+                             * @description draft and scheduled have contacted nobody; running is reaching people; finished is closed
+                             * @enum {string}
+                             */
+                            state: "draft" | "scheduled" | "running" | "paused" | "finished";
+                            /** @description Each step's channel, in order */
+                            touchpoints: ("CALL" | "SMS" | "EMAIL")[];
+                            /** @description Days from the first touchpoint to the last */
+                            span_days: number;
+                            agent: {
+                                id: string;
+                                name: string | null;
+                            } | null;
+                            /** @description People on the campaign: the number it reaches when started */
+                            people: number;
+                            people_in_progress: number;
+                            people_reached_goal: number;
+                            /** @description The lead source whose new leads join this campaign on their own, when it has one */
+                            new_leads_from: string | null;
+                            review_mode: ("review_each" | "review_first" | "auto_send") | null;
+                            /** @description Messages waiting for a person to approve them */
+                            pending_reviews: number;
+                            scheduled_start_at: string | null;
+                            last_activity_at: string;
+                            created_at: string;
+                            /** @description The campaign's page in RevDesk */
+                            url: string;
+                            steps: {
+                                channel: string;
+                                delay_hours: number;
+                                subject: string | null;
+                                message: string | null;
+                                /** @description People who have been sent this step */
+                                sent: number;
+                                /** @description People waiting for this step */
+                                waiting: number;
+                            }[];
+                            results: {
+                                touchpoints_sent: number;
+                                calls: number;
+                                calls_connected: number;
+                                voicemails: number;
+                                texts_sent: number;
+                                emails_sent: number;
+                                replies: number;
+                                qualified: number;
+                                booked: number;
+                                talk_minutes: number;
+                                people: {
+                                    following_up: number;
+                                    nurturing: number;
+                                    talking_with_agent: number;
+                                    with_a_person: number;
+                                    reached_goal: number;
+                                    talked_then_quiet: number;
+                                    never_answered: number;
+                                };
+                            } | null;
+                            /** @description People the campaign began working when it started */
+                            people_started: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_id_stop_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            goal: string | null;
+                            /**
+                             * @description draft and scheduled have contacted nobody; running is reaching people; finished is closed
+                             * @enum {string}
+                             */
+                            state: "draft" | "scheduled" | "running" | "paused" | "finished";
+                            /** @description Each step's channel, in order */
+                            touchpoints: ("CALL" | "SMS" | "EMAIL")[];
+                            /** @description Days from the first touchpoint to the last */
+                            span_days: number;
+                            agent: {
+                                id: string;
+                                name: string | null;
+                            } | null;
+                            /** @description People on the campaign: the number it reaches when started */
+                            people: number;
+                            people_in_progress: number;
+                            people_reached_goal: number;
+                            /** @description The lead source whose new leads join this campaign on their own, when it has one */
+                            new_leads_from: string | null;
+                            review_mode: ("review_each" | "review_first" | "auto_send") | null;
+                            /** @description Messages waiting for a person to approve them */
+                            pending_reviews: number;
+                            scheduled_start_at: string | null;
+                            last_activity_at: string;
+                            created_at: string;
+                            /** @description The campaign's page in RevDesk */
+                            url: string;
+                            steps: {
+                                channel: string;
+                                delay_hours: number;
+                                subject: string | null;
+                                message: string | null;
+                                /** @description People who have been sent this step */
+                                sent: number;
+                                /** @description People waiting for this step */
+                                waiting: number;
+                            }[];
+                            results: {
+                                touchpoints_sent: number;
+                                calls: number;
+                                calls_connected: number;
+                                voicemails: number;
+                                texts_sent: number;
+                                emails_sent: number;
+                                replies: number;
+                                qualified: number;
+                                booked: number;
+                                talk_minutes: number;
+                                people: {
+                                    following_up: number;
+                                    nurturing: number;
+                                    talking_with_agent: number;
+                                    with_a_person: number;
+                                    reached_goal: number;
+                                    talked_then_quiet: number;
+                                    never_answered: number;
+                                };
+                            } | null;
+                            /** @description People the campaign began working when it started */
+                            people_started: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_consent_get: {
+        parameters: {
+            query: {
+                address: string;
+                channel?: "sms" | "voice" | "email" | "imessage" | "whatsapp" | "booking";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            address: string;
+                            default_allow: boolean;
+                            allowed: boolean;
+                            channels: {
+                                /** @enum {string} */
+                                channel: "sms" | "voice" | "email" | "imessage" | "whatsapp" | "booking";
+                                address: string;
+                                allowed: boolean;
+                                status: string;
+                                is_hard_opt_out: boolean;
+                                reason: string | null;
+                                source: string | null;
+                                updated_at: string | null;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_consent_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Phone number or email address. */
+                    address: string;
+                    /**
+                     * @description Channel to update. Omit with all_channels=true when recording a cross-channel opt-out/DNC.
+                     * @enum {string}
+                     */
+                    channel?: "sms" | "voice" | "email" | "imessage" | "whatsapp" | "booking";
+                    /**
+                     * @description Apply a suppression/opt-out across all channels matching the address type.
+                     * @default false
+                     */
+                    all_channels: boolean;
+                    /**
+                     * @description Consent state to record. Hard opt-outs can never be overwritten.
+                     * @enum {string}
+                     */
+                    status: "allowed" | "opted_in" | "opted_out" | "blocked" | "bounced" | "complained" | "dnc";
+                    reason?: string;
+                    /** @default api_v1 */
+                    source: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            address: string;
+                            results: {
+                                consent_id: string;
+                                /** @enum {string} */
+                                channel: "sms" | "voice" | "email" | "imessage" | "whatsapp" | "booking";
+                                address: string;
+                                status: string;
+                                allowed: boolean;
+                                /** @description True when an existing hard opt-out or suppression blocked a downgrade to allowed. */
+                                preserved_suppression: boolean;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_message_drafts_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    goal?: string;
+                    /** @description Saved audience ID from list_audiences */
+                    audience_id: string;
+                    steps: {
+                        /** @enum {string} */
+                        channel: "SMS" | "EMAIL";
+                        /**
+                         * @description Hours since the previous step. The first step starts at zero.
+                         * @default 0
+                         */
+                        delay_hours: number;
+                        /** @description Exact draft message */
+                        message: string;
+                        /** @description Email subject */
+                        subject?: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            /** @constant */
+                            state: "draft";
+                            /** @constant */
+                            review_mode: "review_each";
+                            people_added: number;
+                            people_skipped: number;
+                            url: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_policy_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description When true, workspace leads are eligible for outreach unless an opt-out or suppression exists. */
+                            default_allow_outreach: boolean;
+                            /** @description When true, adaptive campaigns start on email and escalate to SMS and voice when buyer signals or replies arrive. */
+                            adaptive_email_first_enabled: boolean;
+                            /** @description Requires consent attestation before importing new outreach lists. */
+                            require_list_upload_attestation: boolean;
+                            /** @description Active escalation order for adaptive outreach. */
+                            channel_sequence: ("email" | "sms" | "voice")[];
+                            channel_windows: {
+                                [key: string]: unknown;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_policy_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    default_allow_outreach?: boolean;
+                    adaptive_email_first_enabled?: boolean;
+                    require_list_upload_attestation?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description When true, workspace leads are eligible for outreach unless an opt-out or suppression exists. */
+                            default_allow_outreach: boolean;
+                            /** @description When true, adaptive campaigns start on email and escalate to SMS and voice when buyer signals or replies arrive. */
+                            adaptive_email_first_enabled: boolean;
+                            /** @description Requires consent attestation before importing new outreach lists. */
+                            require_list_upload_attestation: boolean;
+                            /** @description Active escalation order for adaptive outreach. */
+                            channel_sequence: ("email" | "sms" | "voice")[];
+                            channel_windows: {
+                                [key: string]: unknown;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_get: {
+        parameters: {
+            query: {
+                state?: "draft" | "scheduled" | "running" | "paused" | "finished";
+                limit: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            goal: string | null;
+                            /**
+                             * @description draft and scheduled have contacted nobody; running is reaching people; finished is closed
+                             * @enum {string}
+                             */
+                            state: "draft" | "scheduled" | "running" | "paused" | "finished";
+                            /** @description Each step's channel, in order */
+                            touchpoints: ("CALL" | "SMS" | "EMAIL")[];
+                            /** @description Days from the first touchpoint to the last */
+                            span_days: number;
+                            agent: {
+                                id: string;
+                                name: string | null;
+                            } | null;
+                            /** @description People on the campaign: the number it reaches when started */
+                            people: number;
+                            people_in_progress: number;
+                            people_reached_goal: number;
+                            /** @description The lead source whose new leads join this campaign on their own, when it has one */
+                            new_leads_from: string | null;
+                            review_mode: ("review_each" | "review_first" | "auto_send") | null;
+                            /** @description Messages waiting for a person to approve them */
+                            pending_reviews: number;
+                            scheduled_start_at: string | null;
+                            last_activity_at: string;
+                            created_at: string;
+                            /** @description The campaign's page in RevDesk */
+                            url: string;
+                        }[];
+                        meta: {
+                            cursor?: string;
+                            page_size: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    /** @description What the campaign is for; defaults to the name */
+                    goal?: string;
+                    /** @description Saved audience (list) to reach, from GET /v1/audiences */
+                    audience_id: string;
+                    /**
+                     * @description Also reach people who join the audience after the campaign starts
+                     * @default false
+                     */
+                    follow_audience: boolean;
+                    /** @description Agent who reaches out, from GET /v1/agents; omitted picks the best fit */
+                    agent_id?: string;
+                    /**
+                     * Format: uuid
+                     * @description Team that owns the campaign; required for team-limited members
+                     */
+                    team_id?: string;
+                    /**
+                     * @description review_each: a person approves every message. review_first: a person approves each first message. auto_send: nothing waits for approval
+                     * @default review_each
+                     * @enum {string}
+                     */
+                    review_mode: "review_each" | "review_first" | "auto_send";
+                    steps: {
+                        /** @enum {string} */
+                        channel: "CALL" | "SMS" | "EMAIL";
+                        /**
+                         * @description Hours to wait after the previous touchpoint; 0 for the first step
+                         * @default 0
+                         */
+                        delay_hours: number;
+                        /** @description The words to send, used as written. For a call, what the agent should say or aim for */
+                        message?: string;
+                        /** @description Email subject; EMAIL steps only */
+                        subject?: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            goal: string | null;
+                            /**
+                             * @description draft and scheduled have contacted nobody; running is reaching people; finished is closed
+                             * @enum {string}
+                             */
+                            state: "draft" | "scheduled" | "running" | "paused" | "finished";
+                            /** @description Each step's channel, in order */
+                            touchpoints: ("CALL" | "SMS" | "EMAIL")[];
+                            /** @description Days from the first touchpoint to the last */
+                            span_days: number;
+                            agent: {
+                                id: string;
+                                name: string | null;
+                            } | null;
+                            /** @description People on the campaign: the number it reaches when started */
+                            people: number;
+                            people_in_progress: number;
+                            people_reached_goal: number;
+                            /** @description The lead source whose new leads join this campaign on their own, when it has one */
+                            new_leads_from: string | null;
+                            review_mode: ("review_each" | "review_first" | "auto_send") | null;
+                            /** @description Messages waiting for a person to approve them */
+                            pending_reviews: number;
+                            scheduled_start_at: string | null;
+                            last_activity_at: string;
+                            created_at: string;
+                            /** @description The campaign's page in RevDesk */
+                            url: string;
+                            steps: {
+                                channel: string;
+                                delay_hours: number;
+                                subject: string | null;
+                                message: string | null;
+                                /** @description People who have been sent this step */
+                                sent: number;
+                                /** @description People waiting for this step */
+                                waiting: number;
+                            }[];
+                            results: {
+                                touchpoints_sent: number;
+                                calls: number;
+                                calls_connected: number;
+                                voicemails: number;
+                                texts_sent: number;
+                                emails_sent: number;
+                                replies: number;
+                                qualified: number;
+                                booked: number;
+                                talk_minutes: number;
+                                people: {
+                                    following_up: number;
+                                    nurturing: number;
+                                    talking_with_agent: number;
+                                    with_a_person: number;
+                                    reached_goal: number;
+                                    talked_then_quiet: number;
+                                    never_answered: number;
+                                };
+                            } | null;
+                            /** @description People from the audience put on the campaign */
+                            people_added: number;
+                            /** @description Audience members already on it or not reachable */
+                            people_skipped: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_signals_preview_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description This endpoint revalidates current state on every request and does not replay cached responses. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    signal: "pricing_revisited" | "email_link_clicked" | "quote_reopened" | "video_watched" | "price_dropped";
+                    /** @description Existing RevDesk contact in this workspace. */
+                    contact_id: string;
+                    /** @description Stable event ID unique within the workspace. Reuse on retry. */
+                    event_id: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @enum {string} */
+                            signal: "pricing_revisited" | "email_link_clicked" | "quote_reopened" | "video_watched" | "price_dropped";
+                            campaign_id: string | null;
+                            /** @enum {string} */
+                            status: "would_open" | "would_join" | "duplicate" | "skipped";
+                            /** @description Configured first step for would_open only. Null for unsupported or missing steps. Delivery checks still apply. */
+                            first_step: {
+                                /** @enum {string} */
+                                channel: "SMS" | "CALL" | "EMAIL";
+                                delay_hours: number;
+                            } | null;
+                            /** @constant */
+                            performed: false;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_campaigns_signals_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description This endpoint revalidates current state on every request and does not replay cached responses. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    signal: "pricing_revisited" | "email_link_clicked" | "quote_reopened" | "video_watched" | "price_dropped";
+                    /** @description Existing RevDesk contact in this workspace. */
+                    contact_id: string;
+                    /** @description Stable event ID unique within the workspace. Reuse on retry. */
+                    event_id: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @enum {string} */
+                            signal: "pricing_revisited" | "email_link_clicked" | "quote_reopened" | "video_watched" | "price_dropped";
+                            campaign_id: string | null;
+                            /** @enum {string} */
+                            status: "opened" | "joined" | "duplicate" | "skipped";
                         };
                     };
                 };
@@ -7815,6 +14298,858 @@ export interface operations {
             };
         };
     };
+    v1_deal_checks_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description Two-letter US state code (e.g. TX).
+                     * @default TX
+                     */
+                    state: string;
+                    /** @description Filing county name (e.g. Harris). */
+                    county?: string;
+                    /** @description Optional RevDesk Deal ID to compare against live desked facts. */
+                    deal_id?: string;
+                    filename?: string;
+                    /** @enum {string} */
+                    content_type?: "application/pdf" | "image/jpeg" | "image/png" | "image/webp";
+                    /** @description Base64-encoded PDF or image deal packet (up to 25 MB). */
+                    file_base64?: string;
+                    expected_fields?: {
+                        buyer_name?: string | null;
+                        vin?: string | null;
+                        sale_price_cents?: number | null;
+                        down_payment_cents?: number | null;
+                        lender?: string | null;
+                        deal_date?: string | null;
+                        contract_date?: string | null;
+                        mileage?: number | null;
+                    };
+                    /** @default true */
+                    sync: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @enum {string} */
+                            answer: "ready" | "fix" | "checking";
+                            state: string;
+                            county: string | null;
+                            document_id: string | null;
+                            version_id: string | null;
+                            /** @enum {string} */
+                            status: "complete" | "checking" | "failed";
+                            pages_checked: number;
+                            checklist: {
+                                id: string;
+                                label: string;
+                                clerk_adds_it: boolean;
+                            }[];
+                            fees: {
+                                [key: string]: unknown;
+                            } | null;
+                            fixes: {
+                                code: string;
+                                page?: number;
+                                field?: string;
+                                title: string;
+                                observed?: string;
+                                expected?: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_integrations_get: {
+        parameters: {
+            query?: {
+                status?: "connected" | "needs_reconnect" | "available" | "coming_soon";
+                category?: "calendar" | "conferencing" | "crm" | "automation" | "messaging" | "analytics";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            slug: string;
+                            name: string;
+                            description: string;
+                            categories: string[];
+                            /**
+                             * @description needs_reconnect: connected, but its sign-in expired or was revoked.
+                             * @enum {string}
+                             */
+                            status: "connected" | "needs_reconnect" | "available" | "coming_soon";
+                            /** @description The RevDesk page where the user connects, reconnects or manages this app. Null when coming soon. */
+                            connect_url: string | null;
+                        }[];
+                        meta: {
+                            total_results: number;
+                            page_size: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_inventory_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Units on the lot and available to offer. */
+                            available_vehicle_count: number;
+                            feeds: {
+                                id: string;
+                                location: {
+                                    id: number;
+                                    name: string | null;
+                                } | null;
+                                /**
+                                 * @description pull: RevDesk fetches the provider's hosted file. push: the provider sends files (SFTP). manual: uploads.
+                                 * @enum {string}
+                                 */
+                                delivery: "pull" | "push" | "pull_media" | "manual";
+                                /**
+                                 * @description unmonitored: no delivery schedule is expected (for example manual uploads).
+                                 * @enum {string}
+                                 */
+                                status: "healthy" | "never_synced" | "stale" | "error" | "unmonitored";
+                                last_synced_at: string | null;
+                                last_attempted_at: string | null;
+                                last_vehicle_count: number | null;
+                                last_error: string | null;
+                                sftp_host: string | null;
+                                sftp_username: string | null;
+                            }[];
+                            /** @description The RevDesk page where inventory is managed and files are uploaded. */
+                            settings_url: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_inventory_vehicles_get: {
+        parameters: {
+            query: {
+                query?: string;
+                condition?: "NEW" | "USED" | "CPO";
+                limit: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            vin: string;
+                            stock_number: string | null;
+                            title: string | null;
+                            year: number | null;
+                            make: string | null;
+                            model: string | null;
+                            trim: string | null;
+                            condition: string | null;
+                            price_cents: number | null;
+                            mileage: number | null;
+                            location_name: string | null;
+                            listing_url: string | null;
+                        }[];
+                        meta: {
+                            page_size: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_invitations_id_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @constant */
+                            canceled: true;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_invitations_get: {
+        parameters: {
+            query: {
+                limit: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            id: string;
+                            email: string;
+                            role: string | null;
+                            /** @enum {string} */
+                            access: "full" | "teams";
+                            invited_by: string | null;
+                            invited_at: string;
+                            expires_at: string;
+                        }[];
+                        meta: {
+                            page_size: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_invitations_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The person's email address */
+                    email: string;
+                    /**
+                     * @description owner, admin, member or sales
+                     * @default member
+                     * @enum {string}
+                     */
+                    role: "owner" | "admin" | "member" | "sales";
+                    /**
+                     * @description For member and sales only: full sees the whole workspace, teams sees only the teams in team_ids. Defaults to full for member and teams for sales. Owners and admins always see everything.
+                     * @enum {string}
+                     */
+                    access?: "full" | "teams";
+                    /** @description Teams to seat them on when they accept (ids from GET /v1/members teams or the app) */
+                    team_ids?: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            email: string;
+                            /**
+                             * @description invited: an invitation email went out; joined: they were added to the workspace directly
+                             * @enum {string}
+                             */
+                            status: "invited" | "joined";
+                            invitation: {
+                                /** Format: uuid */
+                                id: string;
+                                email: string;
+                                role: string | null;
+                                /** @enum {string} */
+                                access: "full" | "teams";
+                                invited_by: string | null;
+                                invited_at: string;
+                                expires_at: string;
+                            } | null;
+                            member: {
+                                /** Format: uuid */
+                                user_id: string;
+                                name: string | null;
+                                email: string;
+                                /** @description owner, admin, member or sales; a custom role's name when custom_role is set */
+                                role: string;
+                                custom_role: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /**
+                                 * @description full sees the whole workspace; teams sees only their teams
+                                 * @enum {string}
+                                 */
+                                access: "full" | "teams";
+                                teams: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                }[];
+                                joined_at: string;
+                                last_active_at: string | null;
+                            } | null;
+                        } | {
+                            email: string;
+                            /** Format: uuid */
+                            capture_id: string;
+                            /** @constant */
+                            status: "captured";
+                            /** @constant */
+                            simulated: true;
+                            invitation: null;
+                            member: null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     v1_jobs_jobId_get: {
         parameters: {
             query?: never;
@@ -8165,6 +15500,2443 @@ export interface operations {
             };
         };
     };
+    v1_jurisdictions_state_get: {
+        parameters: {
+            query: {
+                zip?: string;
+                county?: string;
+                selling_state?: string;
+                sale_price_cents?: number;
+                trade_in_cents?: number;
+                rebate_cents?: number;
+                doc_fee_cents?: number;
+                street?: string;
+                city?: string;
+                delivery_mode: "lot_pickup" | "common_carrier";
+                msrp_cents?: number;
+                fair_market_value_cents?: number;
+                model_year?: number;
+                curb_weight_lbs?: number;
+                combined_mpg?: number;
+                is_new: unknown;
+                is_commercial: unknown;
+                plate_transfer: unknown;
+                safety_buffer_cents?: number;
+                vehicle_category: "auto" | "motorhome" | "travel_trailer" | "utility_trailer" | "commercial_truck";
+                fuel_type?: "gas" | "diesel" | "electric" | "hybrid" | "phev" | "none";
+                gvwr_lbs?: number;
+                out_of_state: unknown;
+            };
+            header?: never;
+            path: {
+                state: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            state: string;
+                            name: string;
+                            facts: {
+                                label: string;
+                                value: string;
+                            }[];
+                            required_documents: {
+                                id: string;
+                                label: string;
+                                clerk_adds_it: boolean;
+                            }[];
+                            zip_lookup: {
+                                zip: string;
+                                county: string | null;
+                                fips: string | null;
+                                ambiguous: boolean;
+                                counties: {
+                                    county: string;
+                                    fips: string;
+                                    share: number;
+                                }[];
+                            } | null;
+                            county_tax_rate: {
+                                county: string;
+                                rate_ppm: number;
+                                expires: string | null;
+                                resolved_by: ("buyer_residence" | "dealer_location") | null;
+                                base_cap_cents: number | null;
+                                city_layer: boolean;
+                                published_by: string | null;
+                                source: {
+                                    label: string;
+                                    url: string;
+                                } | null;
+                            } | null;
+                            tax_estimate: {
+                                [key: string]: unknown;
+                            } | null;
+                            effective_date: string | null;
+                            confidence: {
+                                [key: string]: string;
+                            };
+                            sources: {
+                                label: string;
+                                url: string;
+                            }[];
+                            texas_county: {
+                                [key: string]: unknown;
+                            } | null;
+                            texas_fee_estimate: {
+                                [key: string]: unknown;
+                            } | null;
+                            texas_pilot_counties: string[];
+                            texas_occc_deputy_guide: {
+                                [key: string]: unknown;
+                            } | null;
+                            texas_signature_rules: {
+                                [key: string]: unknown;
+                            }[];
+                            out_of_state_estimate: {
+                                [key: string]: unknown;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_knowledge_id_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @constant */
+                            deleted: true;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_knowledge_answers_id_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            /** @constant */
+                            deleted: true;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_knowledge_answers_get: {
+        parameters: {
+            query: {
+                limit: number;
+                cursor?: number;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            question: string;
+                            answer: string;
+                            active: boolean;
+                            always_say: boolean;
+                            created_at: string;
+                            updated_at: string;
+                        }[];
+                        meta: {
+                            cursor?: string;
+                            total_results: number;
+                            page_size: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_knowledge_answers_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    question: string;
+                    answer: string;
+                    /** @default true */
+                    always_say: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            question: string;
+                            answer: string;
+                            active: boolean;
+                            always_say: boolean;
+                            created_at: string;
+                            updated_at: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_knowledge_get: {
+        parameters: {
+            query: {
+                limit: number;
+                cursor?: string;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            id: string;
+                            title: string;
+                            source_type: string;
+                            source_url: string | null;
+                            category: string | null;
+                            description: string | null;
+                            preview: string;
+                            characters: number;
+                            created_at: string;
+                            updated_at: string;
+                        }[];
+                        meta: {
+                            cursor?: string;
+                            total_results: number;
+                            page_size: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_knowledge_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    title: string;
+                    content: string;
+                    category?: string;
+                    description?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            id: string;
+                            title: string;
+                            source_type: string;
+                            source_url: string | null;
+                            category: string | null;
+                            description: string | null;
+                            preview: string;
+                            characters: number;
+                            created_at: string;
+                            updated_at: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_knowledge_websites_get: {
+        parameters: {
+            query: {
+                limit: number;
+                cursor?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            url: string;
+                            status: string;
+                            max_pages: number;
+                            pages_read: number;
+                            pages_failed: number;
+                            documents: number;
+                            created_at: string;
+                            completed_at: string | null;
+                        }[];
+                        meta: {
+                            cursor?: string;
+                            page_size: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_knowledge_websites_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uri */
+                    url: string;
+                    /** @default 25 */
+                    max_pages: number;
+                    /** @default 3 */
+                    max_depth: number;
+                };
+            };
+        };
+        responses: {
+            /** @description Accepted for asynchronous processing */
+            202: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            url: string;
+                            status: string;
+                            max_pages: number;
+                            pages_read: number;
+                            pages_failed: number;
+                            documents: number;
+                            created_at: string;
+                            completed_at: string | null;
+                            message: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_knowledge_websites_id_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            url: string;
+                            status: string;
+                            pages_read: number;
+                            pages_failed: number;
+                            created_at: string;
+                            completed_at: string | null;
+                            pages_found: number;
+                            pages_skipped: number;
+                            documents: number;
+                            current_url: string | null;
+                            errors: string[];
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_knowledge_websites_id_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            /** @constant */
+                            deleted: true;
+                            documents_deleted: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_lead_imports_id_get: {
+        parameters: {
+            query?: {
+                run_id?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Pass this to read the import and to start it. */
+                            id: string;
+                            /**
+                             * @description waiting_for_file: the person has not uploaded the export yet. ready: the file was read and can be imported. importing, done and failed describe a started import.
+                             * @enum {string}
+                             */
+                            status: "waiting_for_file" | "ready" | "importing" | "done" | "failed";
+                            /**
+                             * Format: uri
+                             * @description RevDesk page where a signed-in workspace admin uploads the export. Give this link to the user.
+                             */
+                            upload_url: string;
+                            file_name: string | null;
+                            /** @description What the uploaded file would bring in. Nothing is saved until the import is started. */
+                            preview: {
+                                /** @description Fingerprint of the file that was read. Send it back to start the import. */
+                                sha256: string;
+                                /** @description Rows in the file */
+                                rows: number;
+                                /** @description Leads the file holds */
+                                leads: number;
+                                /** @description Leads the import would create */
+                                new_leads: number;
+                                /** @description Leads an earlier import of this file already created */
+                                already_imported: number;
+                                /** @description People the file holds */
+                                people: number;
+                                /** @description People the import would create */
+                                new_people: number;
+                                /** @description Leads still open, by who they would go to */
+                                open_leads: {
+                                    total: number;
+                                    /** @description Go to the salesperson named in the file */
+                                    with_salesperson: number;
+                                    /** @description Name nobody on the team; they wait in Review to be handed out */
+                                    no_owner: number;
+                                };
+                                /** @description Phone numbers and emails the file marks opted out; they stay opted out */
+                                opted_out: number;
+                            } | null;
+                            /** @description Set once the import is started. Send it back to follow the import. */
+                            run_id: string | null;
+                            /** @description What a finished import created */
+                            result: {
+                                leads: number;
+                                people: number;
+                            } | null;
+                            /** @description Why a failed import stopped */
+                            message: string | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_lead_imports_id_run_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description preview.sha256 from the import that was reviewed */
+                    sha256: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Accepted for asynchronous processing */
+            202: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Pass this to read the import and to start it. */
+                            id: string;
+                            /**
+                             * @description waiting_for_file: the person has not uploaded the export yet. ready: the file was read and can be imported. importing, done and failed describe a started import.
+                             * @enum {string}
+                             */
+                            status: "waiting_for_file" | "ready" | "importing" | "done" | "failed";
+                            /**
+                             * Format: uri
+                             * @description RevDesk page where a signed-in workspace admin uploads the export. Give this link to the user.
+                             */
+                            upload_url: string;
+                            file_name: string | null;
+                            /** @description What the uploaded file would bring in. Nothing is saved until the import is started. */
+                            preview: {
+                                /** @description Fingerprint of the file that was read. Send it back to start the import. */
+                                sha256: string;
+                                /** @description Rows in the file */
+                                rows: number;
+                                /** @description Leads the file holds */
+                                leads: number;
+                                /** @description Leads the import would create */
+                                new_leads: number;
+                                /** @description Leads an earlier import of this file already created */
+                                already_imported: number;
+                                /** @description People the file holds */
+                                people: number;
+                                /** @description People the import would create */
+                                new_people: number;
+                                /** @description Leads still open, by who they would go to */
+                                open_leads: {
+                                    total: number;
+                                    /** @description Go to the salesperson named in the file */
+                                    with_salesperson: number;
+                                    /** @description Name nobody on the team; they wait in Review to be handed out */
+                                    no_owner: number;
+                                };
+                                /** @description Phone numbers and emails the file marks opted out; they stay opted out */
+                                opted_out: number;
+                            } | null;
+                            /** @description Set once the import is started. Send it back to follow the import. */
+                            run_id: string | null;
+                            /** @description What a finished import created */
+                            result: {
+                                leads: number;
+                                people: number;
+                            } | null;
+                            /** @description Why a failed import stopped */
+                            message: string | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_lead_imports_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Pass this to read the import and to start it. */
+                            id: string;
+                            /**
+                             * @description waiting_for_file: the person has not uploaded the export yet. ready: the file was read and can be imported. importing, done and failed describe a started import.
+                             * @enum {string}
+                             */
+                            status: "waiting_for_file" | "ready" | "importing" | "done" | "failed";
+                            /**
+                             * Format: uri
+                             * @description RevDesk page where a signed-in workspace admin uploads the export. Give this link to the user.
+                             */
+                            upload_url: string;
+                            file_name: string | null;
+                            /** @description What the uploaded file would bring in. Nothing is saved until the import is started. */
+                            preview: {
+                                /** @description Fingerprint of the file that was read. Send it back to start the import. */
+                                sha256: string;
+                                /** @description Rows in the file */
+                                rows: number;
+                                /** @description Leads the file holds */
+                                leads: number;
+                                /** @description Leads the import would create */
+                                new_leads: number;
+                                /** @description Leads an earlier import of this file already created */
+                                already_imported: number;
+                                /** @description People the file holds */
+                                people: number;
+                                /** @description People the import would create */
+                                new_people: number;
+                                /** @description Leads still open, by who they would go to */
+                                open_leads: {
+                                    total: number;
+                                    /** @description Go to the salesperson named in the file */
+                                    with_salesperson: number;
+                                    /** @description Name nobody on the team; they wait in Review to be handed out */
+                                    no_owner: number;
+                                };
+                                /** @description Phone numbers and emails the file marks opted out; they stay opted out */
+                                opted_out: number;
+                            } | null;
+                            /** @description Set once the import is started. Send it back to follow the import. */
+                            run_id: string | null;
+                            /** @description What a finished import created */
+                            result: {
+                                leads: number;
+                                people: number;
+                            } | null;
+                            /** @description Why a failed import stopped */
+                            message: string | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_lead_sources_id_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description The lead source's id, stable for its lifetime. */
+                            id: string;
+                            name: string;
+                            /** @description Where leads come from: adf, public_webhook, leadconnector, zapier, typeform, hubspot, revdesk_form. */
+                            provider: string;
+                            /** @description adf_xml, json or form. */
+                            format: string;
+                            location: {
+                                id: number;
+                                name: string | null;
+                            } | null;
+                            enabled: boolean;
+                            /**
+                             * @description off: paused. unworked: leads arrive but nothing follows up. job-paused: its follow-up is paused. failing: every delivery in 24h was rejected. silent: nothing in 24h. never: nothing received yet. healthy.
+                             * @enum {string}
+                             */
+                            status: "off" | "unworked" | "job-paused" | "failing" | "silent" | "healthy" | "never";
+                            /** @description Whether something is running that follows up on this source's leads. */
+                            followed_up: boolean;
+                            /** @description ADF/XML lead email address to give a CRM or listing site. Null unless the caller is an admin. */
+                            email_address: string | null;
+                            /** @description URL that accepts ADF/XML posted over HTTP. Admins only. */
+                            adf_post_url: string | null;
+                            /** @description URL that accepts JSON or form posts. Admins only. */
+                            webhook_url: string | null;
+                            last_lead_at: string | null;
+                            leads_last_7_days: number;
+                            /** @description This source's page in RevDesk. */
+                            manage_url: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_lead_sources_id_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            /** @constant */
+                            removed: true;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_lead_sources_id_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name?: string;
+                    /** @description false pauses the source: its address stops accepting leads. */
+                    enabled?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description The lead source's id, stable for its lifetime. */
+                            id: string;
+                            name: string;
+                            /** @description Where leads come from: adf, public_webhook, leadconnector, zapier, typeform, hubspot, revdesk_form. */
+                            provider: string;
+                            /** @description adf_xml, json or form. */
+                            format: string;
+                            location: {
+                                id: number;
+                                name: string | null;
+                            } | null;
+                            enabled: boolean;
+                            /**
+                             * @description off: paused. unworked: leads arrive but nothing follows up. job-paused: its follow-up is paused. failing: every delivery in 24h was rejected. silent: nothing in 24h. never: nothing received yet. healthy.
+                             * @enum {string}
+                             */
+                            status: "off" | "unworked" | "job-paused" | "failing" | "silent" | "healthy" | "never";
+                            /** @description Whether something is running that follows up on this source's leads. */
+                            followed_up: boolean;
+                            /** @description ADF/XML lead email address to give a CRM or listing site. Null unless the caller is an admin. */
+                            email_address: string | null;
+                            /** @description URL that accepts ADF/XML posted over HTTP. Admins only. */
+                            adf_post_url: string | null;
+                            /** @description URL that accepts JSON or form posts. Admins only. */
+                            webhook_url: string | null;
+                            last_lead_at: string | null;
+                            leads_last_7_days: number;
+                            /** @description This source's page in RevDesk. */
+                            manage_url: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_lead_sources_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description The lead source's id, stable for its lifetime. */
+                            id: string;
+                            name: string;
+                            /** @description Where leads come from: adf, public_webhook, leadconnector, zapier, typeform, hubspot, revdesk_form. */
+                            provider: string;
+                            /** @description adf_xml, json or form. */
+                            format: string;
+                            location: {
+                                id: number;
+                                name: string | null;
+                            } | null;
+                            enabled: boolean;
+                            /**
+                             * @description off: paused. unworked: leads arrive but nothing follows up. job-paused: its follow-up is paused. failing: every delivery in 24h was rejected. silent: nothing in 24h. never: nothing received yet. healthy.
+                             * @enum {string}
+                             */
+                            status: "off" | "unworked" | "job-paused" | "failing" | "silent" | "healthy" | "never";
+                            /** @description Whether something is running that follows up on this source's leads. */
+                            followed_up: boolean;
+                            /** @description ADF/XML lead email address to give a CRM or listing site. Null unless the caller is an admin. */
+                            email_address: string | null;
+                            /** @description URL that accepts ADF/XML posted over HTTP. Admins only. */
+                            adf_post_url: string | null;
+                            /** @description URL that accepts JSON or form posts. Admins only. */
+                            webhook_url: string | null;
+                            last_lead_at: string | null;
+                            leads_last_7_days: number;
+                            /** @description This source's page in RevDesk. */
+                            manage_url: string;
+                        }[];
+                        meta: {
+                            total_results: number;
+                            page_size: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_lead_sources_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    /**
+                     * @description adf for lead emails (Cars.com, AutoTrader, OEM portals, dealer CRMs); leadconnector for HighLevel; zapier, typeform, or public_webhook for anything that posts JSON.
+                     * @enum {string}
+                     */
+                    provider: "adf" | "public_webhook" | "leadconnector" | "zapier" | "typeform";
+                    /** @description The store this source belongs to (location.id on an existing source). Omit for workspace-wide. */
+                    location_id?: number | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description The lead source's id, stable for its lifetime. */
+                            id: string;
+                            name: string;
+                            /** @description Where leads come from: adf, public_webhook, leadconnector, zapier, typeform, hubspot, revdesk_form. */
+                            provider: string;
+                            /** @description adf_xml, json or form. */
+                            format: string;
+                            location: {
+                                id: number;
+                                name: string | null;
+                            } | null;
+                            enabled: boolean;
+                            /**
+                             * @description off: paused. unworked: leads arrive but nothing follows up. job-paused: its follow-up is paused. failing: every delivery in 24h was rejected. silent: nothing in 24h. never: nothing received yet. healthy.
+                             * @enum {string}
+                             */
+                            status: "off" | "unworked" | "job-paused" | "failing" | "silent" | "healthy" | "never";
+                            /** @description Whether something is running that follows up on this source's leads. */
+                            followed_up: boolean;
+                            /** @description ADF/XML lead email address to give a CRM or listing site. Null unless the caller is an admin. */
+                            email_address: string | null;
+                            /** @description URL that accepts ADF/XML posted over HTTP. Admins only. */
+                            adf_post_url: string | null;
+                            /** @description URL that accepts JSON or form posts. Admins only. */
+                            webhook_url: string | null;
+                            last_lead_at: string | null;
+                            leads_last_7_days: number;
+                            /** @description This source's page in RevDesk. */
+                            manage_url: string;
+                            /** @description JSON sources only: send as `Authorization: Bearer <secret>` (or sign the body with it). Shown only on create. */
+                            signing_secret: string | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_mailboxes_mailboxId_health_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mailboxId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            mailbox_id: string;
+                            /**
+                             * Format: date-time
+                             * @description Time of this snapshot, in UTC.
+                             */
+                            observed_at: string;
+                            /** Format: date-time */
+                            window_start: string;
+                            /** @description More than 1,000 attempts in the window. Counts use the latest 1,000. */
+                            truncated: boolean;
+                            /**
+                             * @description Transport status only. Delivery reports cannot establish inbox placement.
+                             * @enum {string}
+                             */
+                            status: "NO_ACTIVITY" | "NEEDS_REVIEW" | "AWAITING_REPORTS" | "REPORTS_RECEIVED";
+                            counts: {
+                                attempted: number;
+                                delivered: number;
+                                failed: number;
+                                cancelled: number;
+                                queued: number;
+                                unconfirmed: number;
+                                conflicting: number;
+                                unavailable_checks: number;
+                            };
+                            /** @description Controlled test results in the sample, or null when no placement observations exist. */
+                            placement: {
+                                /** Format: date-time */
+                                last_checked_at: string;
+                                providers: {
+                                    /** @enum {string} */
+                                    provider: "gmail" | "microsoft";
+                                    inbox: number;
+                                    /** @description Test messages observed in Spam at least once. */
+                                    spam: number;
+                                    other: number;
+                                    pending: number;
+                                    missing: number;
+                                    unavailable: number;
+                                }[];
+                            } | null;
+                            /** @description Controlled inboxes and outstanding setup checks in priority order. Null when unavailable. Never authorizes sending. */
+                            placement_setup: {
+                                selected: number;
+                                readable: number;
+                                issues: ("REVIEW_PLACEMENT" | "ACTIVATE_SENDER" | "CONFIGURE_PROVIDER" | "CONNECT_INBOX" | "CONFIGURE_TEST" | "FIX_TEST" | "TEST_SCHEDULED" | "TEST_EXPIRED" | "EXTEND_TEST" | "CHECK_INBOX_ACCESS" | "CHECK_CAMPAIGN" | "REVIEW_RECIPIENTS" | "REVIEW_MAILBOX_LIMITS" | "REVIEW_TRANSPORT_LIMITS" | "ENABLE_POLLING" | "ENABLE_SENDING")[];
+                            } | null;
+                            /** @description Any adverse placement result since the current capacity review, even outside the sample. Null without a current review. A false value never authorizes sending. */
+                            placement_hold: boolean | null;
+                            /** @description Current reviewed mailbox limits, or null if a new review is required. */
+                            limits: {
+                                hourly: number;
+                                daily: number;
+                                minimum_spacing_seconds: number;
+                                /** Format: date-time */
+                                valid_until: string;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     v1_me_get: {
         parameters: {
             query?: never;
@@ -8203,6 +17975,354 @@ export interface operations {
                             scopes: string[];
                             is_demo: boolean;
                             demo_expires_at: string | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_members_user_id_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            user_id: string;
+                            /** @constant */
+                            removed: true;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_members_user_id_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description The member's new role: owner, admin, member or sales
+                     * @enum {string}
+                     */
+                    role: "owner" | "admin" | "member" | "sales";
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            user_id: string;
+                            name: string | null;
+                            email: string;
+                            /** @description owner, admin, member or sales; a custom role's name when custom_role is set */
+                            role: string;
+                            custom_role: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            /**
+                             * @description full sees the whole workspace; teams sees only their teams
+                             * @enum {string}
+                             */
+                            access: "full" | "teams";
+                            teams: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            }[];
+                            joined_at: string;
+                            last_active_at: string | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_members_get: {
+        parameters: {
+            query: {
+                limit: number;
+                offset: number;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            user_id: string;
+                            name: string | null;
+                            email: string;
+                            /** @description owner, admin, member or sales; a custom role's name when custom_role is set */
+                            role: string;
+                            custom_role: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            /**
+                             * @description full sees the whole workspace; teams sees only their teams
+                             * @enum {string}
+                             */
+                            access: "full" | "teams";
+                            teams: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            }[];
+                            joined_at: string;
+                            last_active_at: string | null;
+                        }[];
+                        meta: {
+                            total_results: number;
+                            page_size: number;
                         };
                     };
                 };
@@ -10387,6 +20507,1698 @@ export interface operations {
             };
         };
     };
+    v1_optimize_conversions_get: {
+        parameters: {
+            query: {
+                test_id: string;
+                context: "ab" | "shipped";
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            /** @description Recorded A/B outcome revision; null for unmaterialized evidence, submissions or shipped outcomes. */
+                            revision: number | null;
+                            /** @enum {string} */
+                            context: "ab" | "shipped";
+                            shipped_change_id: string | null;
+                            test_id: string | null;
+                            variant_id: string | null;
+                            visitor_id: string;
+                            value: number | null;
+                            currency: string | null;
+                            occurred_at: string;
+                            url: string | null;
+                            source: string | null;
+                        }[];
+                        meta: {
+                            total_results?: number;
+                            page_size?: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_optimize_conversions_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    test_id: string;
+                    variant_id?: string;
+                    visitor_id?: string;
+                    value?: number;
+                    currency?: string;
+                    /** Format: date-time */
+                    occurred_at?: string;
+                    metadata?: {
+                        order_id?: string;
+                        url?: string;
+                    } & {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            recorded: boolean;
+                            test_id: string;
+                            variant_id: string | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_optimize_properties_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            domain: string;
+                            public_key: string;
+                            verified_at: string | null;
+                            enabled: boolean;
+                        }[];
+                        meta: {
+                            total_results?: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_optimize_snippet_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            property_id: string;
+                            public_key: string;
+                            script_tag: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_optimize_tests_id_results_get: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            test: {
+                                id: string;
+                                name: string;
+                                hypothesis: string | null;
+                                /** @enum {string} */
+                                status: "draft" | "running" | "paused" | "completed" | "shipped" | "archived";
+                                /** @enum {string} */
+                                kind: "variation" | "split_url";
+                                page_url: string;
+                                /** @enum {string} */
+                                url_match_type: "exact" | "prefix" | "regex";
+                                goal: {
+                                    id: string;
+                                    /** @enum {string} */
+                                    type: "form_submit" | "tel_click" | "cta_click" | "url_visit" | "selector_click";
+                                    selector: string | null;
+                                    url_pattern: string | null;
+                                } | null;
+                                traffic_split: number;
+                                variants: {
+                                    id: string;
+                                    name: string;
+                                    is_control: boolean;
+                                    weight: number;
+                                    ops: ({
+                                        selector: string;
+                                        nth?: number;
+                                        /** @constant */
+                                        op: "setText";
+                                        value: string;
+                                    } | {
+                                        selector: string;
+                                        nth?: number;
+                                        /** @constant */
+                                        op: "setAttribute";
+                                        name: string;
+                                        value: string;
+                                    } | {
+                                        selector: string;
+                                        nth?: number;
+                                        /** @constant */
+                                        op: "addClass";
+                                        value: string;
+                                    } | {
+                                        selector: string;
+                                        nth?: number;
+                                        /** @constant */
+                                        op: "removeClass";
+                                        value: string;
+                                    } | {
+                                        selector: string;
+                                        nth?: number;
+                                        /** @constant */
+                                        op: "setStyle";
+                                        styles: {
+                                            [key: string]: string;
+                                        };
+                                    } | {
+                                        selector: string;
+                                        nth?: number;
+                                        /** @constant */
+                                        op: "hide";
+                                    } | {
+                                        selector: string;
+                                        nth?: number;
+                                        /** @constant */
+                                        op: "replaceHref";
+                                        value: string;
+                                    })[];
+                                    redirect_url: string | null;
+                                }[];
+                                /** @description Run-history coverage, not a certification of event quality or statistical confidence. Unrecorded activity is not eligible for new impression charges. */
+                                measurement_history: {
+                                    /** @enum {string} */
+                                    coverage: "not_started" | "unrecorded" | "partial" | "recorded";
+                                    tracking_started_at: string | null;
+                                    unknown_end: boolean;
+                                };
+                                started_at: string | null;
+                                completed_at: string | null;
+                                shipped_at: string | null;
+                                winner_variant_id: string | null;
+                                created_at: string;
+                            };
+                            variants: {
+                                id: string;
+                                name: string;
+                                is_control: boolean;
+                                impressions: number;
+                                conversions: number;
+                                conversion_rate: number | null;
+                                lift: number | null;
+                                p_value: number | null;
+                                probability_to_beat_control: number | null;
+                                revenue_cents: number;
+                            }[];
+                            decision: {
+                                winner_variant_id: string | null;
+                                /** @enum {string} */
+                                reason: "winner" | "collecting" | "no_difference" | "inconclusive";
+                            };
+                            /** @enum {string} */
+                            result_basis: "qualified_events" | "historical_snapshot" | "unknown";
+                            computed_at: string;
+                            daily: {
+                                day: string;
+                                variant_id: string;
+                                impressions: number;
+                                conversions: number;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_optimize_tests_id_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            hypothesis: string | null;
+                            /** @enum {string} */
+                            status: "draft" | "running" | "paused" | "completed" | "shipped" | "archived";
+                            /** @enum {string} */
+                            kind: "variation" | "split_url";
+                            page_url: string;
+                            /** @enum {string} */
+                            url_match_type: "exact" | "prefix" | "regex";
+                            goal: {
+                                id: string;
+                                /** @enum {string} */
+                                type: "form_submit" | "tel_click" | "cta_click" | "url_visit" | "selector_click";
+                                selector: string | null;
+                                url_pattern: string | null;
+                            } | null;
+                            traffic_split: number;
+                            variants: {
+                                id: string;
+                                name: string;
+                                is_control: boolean;
+                                weight: number;
+                                ops: ({
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setText";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setAttribute";
+                                    name: string;
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "addClass";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "removeClass";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setStyle";
+                                    styles: {
+                                        [key: string]: string;
+                                    };
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "hide";
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "replaceHref";
+                                    value: string;
+                                })[];
+                                redirect_url: string | null;
+                            }[];
+                            /** @description Run-history coverage, not a certification of event quality or statistical confidence. Unrecorded activity is not eligible for new impression charges. */
+                            measurement_history: {
+                                /** @enum {string} */
+                                coverage: "not_started" | "unrecorded" | "partial" | "recorded";
+                                tracking_started_at: string | null;
+                                unknown_end: boolean;
+                            };
+                            started_at: string | null;
+                            completed_at: string | null;
+                            shipped_at: string | null;
+                            winner_variant_id: string | null;
+                            created_at: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_optimize_tests_id_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            archived: boolean;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_optimize_tests_id_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name?: string;
+                    hypothesis?: string | null;
+                    page_url?: string;
+                    traffic_split?: number;
+                    /** @enum {string} */
+                    status?: "active" | "paused";
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            hypothesis: string | null;
+                            /** @enum {string} */
+                            status: "draft" | "running" | "paused" | "completed" | "shipped" | "archived";
+                            /** @enum {string} */
+                            kind: "variation" | "split_url";
+                            page_url: string;
+                            /** @enum {string} */
+                            url_match_type: "exact" | "prefix" | "regex";
+                            goal: {
+                                id: string;
+                                /** @enum {string} */
+                                type: "form_submit" | "tel_click" | "cta_click" | "url_visit" | "selector_click";
+                                selector: string | null;
+                                url_pattern: string | null;
+                            } | null;
+                            traffic_split: number;
+                            variants: {
+                                id: string;
+                                name: string;
+                                is_control: boolean;
+                                weight: number;
+                                ops: ({
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setText";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setAttribute";
+                                    name: string;
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "addClass";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "removeClass";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setStyle";
+                                    styles: {
+                                        [key: string]: string;
+                                    };
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "hide";
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "replaceHref";
+                                    value: string;
+                                })[];
+                                redirect_url: string | null;
+                            }[];
+                            /** @description Run-history coverage, not a certification of event quality or statistical confidence. Unrecorded activity is not eligible for new impression charges. */
+                            measurement_history: {
+                                /** @enum {string} */
+                                coverage: "not_started" | "unrecorded" | "partial" | "recorded";
+                                tracking_started_at: string | null;
+                                unknown_end: boolean;
+                            };
+                            started_at: string | null;
+                            completed_at: string | null;
+                            shipped_at: string | null;
+                            winner_variant_id: string | null;
+                            created_at: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_optimize_tests_id_ship_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    variant_id?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            hypothesis: string | null;
+                            /** @enum {string} */
+                            status: "draft" | "running" | "paused" | "completed" | "shipped" | "archived";
+                            /** @enum {string} */
+                            kind: "variation" | "split_url";
+                            page_url: string;
+                            /** @enum {string} */
+                            url_match_type: "exact" | "prefix" | "regex";
+                            goal: {
+                                id: string;
+                                /** @enum {string} */
+                                type: "form_submit" | "tel_click" | "cta_click" | "url_visit" | "selector_click";
+                                selector: string | null;
+                                url_pattern: string | null;
+                            } | null;
+                            traffic_split: number;
+                            variants: {
+                                id: string;
+                                name: string;
+                                is_control: boolean;
+                                weight: number;
+                                ops: ({
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setText";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setAttribute";
+                                    name: string;
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "addClass";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "removeClass";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setStyle";
+                                    styles: {
+                                        [key: string]: string;
+                                    };
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "hide";
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "replaceHref";
+                                    value: string;
+                                })[];
+                                redirect_url: string | null;
+                            }[];
+                            /** @description Run-history coverage, not a certification of event quality or statistical confidence. Unrecorded activity is not eligible for new impression charges. */
+                            measurement_history: {
+                                /** @enum {string} */
+                                coverage: "not_started" | "unrecorded" | "partial" | "recorded";
+                                tracking_started_at: string | null;
+                                unknown_end: boolean;
+                            };
+                            started_at: string | null;
+                            completed_at: string | null;
+                            shipped_at: string | null;
+                            winner_variant_id: string | null;
+                            created_at: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_optimize_tests_get: {
+        parameters: {
+            query?: {
+                status?: "draft" | "running" | "paused" | "completed" | "shipped" | "archived";
+                property_id?: string;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            hypothesis: string | null;
+                            /** @enum {string} */
+                            status: "draft" | "running" | "paused" | "completed" | "shipped" | "archived";
+                            /** @enum {string} */
+                            kind: "variation" | "split_url";
+                            page_url: string;
+                            /** @enum {string} */
+                            url_match_type: "exact" | "prefix" | "regex";
+                            goal: {
+                                id: string;
+                                /** @enum {string} */
+                                type: "form_submit" | "tel_click" | "cta_click" | "url_visit" | "selector_click";
+                                selector: string | null;
+                                url_pattern: string | null;
+                            } | null;
+                            traffic_split: number;
+                            variants: {
+                                id: string;
+                                name: string;
+                                is_control: boolean;
+                                weight: number;
+                                ops: ({
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setText";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setAttribute";
+                                    name: string;
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "addClass";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "removeClass";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setStyle";
+                                    styles: {
+                                        [key: string]: string;
+                                    };
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "hide";
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "replaceHref";
+                                    value: string;
+                                })[];
+                                redirect_url: string | null;
+                            }[];
+                            /** @description Run-history coverage, not a certification of event quality or statistical confidence. Unrecorded activity is not eligible for new impression charges. */
+                            measurement_history: {
+                                /** @enum {string} */
+                                coverage: "not_started" | "unrecorded" | "partial" | "recorded";
+                                tracking_started_at: string | null;
+                                unknown_end: boolean;
+                            };
+                            started_at: string | null;
+                            completed_at: string | null;
+                            shipped_at: string | null;
+                            winner_variant_id: string | null;
+                            created_at: string;
+                        }[];
+                        meta: {
+                            total_results?: number;
+                            page_size?: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_optimize_tests_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    property_id?: string;
+                    name: string;
+                    page_url: string;
+                    /** @enum {string} */
+                    url_match_type?: "exact" | "prefix" | "regex";
+                    goal?: {
+                        /** @enum {string} */
+                        type: "form_submit" | "tel_click" | "cta_click" | "url_visit" | "selector_click";
+                        selector?: string;
+                        /** @enum {string} */
+                        url_match_type?: "exact" | "prefix" | "regex";
+                        url_pattern?: string;
+                    };
+                    goal_id?: string;
+                    hypothesis?: string;
+                    traffic_split?: number;
+                    variants: {
+                        name: string;
+                        hypothesis?: string;
+                        ops: ({
+                            selector: string;
+                            nth?: number;
+                            /** @constant */
+                            op: "setText";
+                            value: string;
+                        } | {
+                            selector: string;
+                            nth?: number;
+                            /** @constant */
+                            op: "setAttribute";
+                            name: string;
+                            value: string;
+                        } | {
+                            selector: string;
+                            nth?: number;
+                            /** @constant */
+                            op: "addClass";
+                            value: string;
+                        } | {
+                            selector: string;
+                            nth?: number;
+                            /** @constant */
+                            op: "removeClass";
+                            value: string;
+                        } | {
+                            selector: string;
+                            nth?: number;
+                            /** @constant */
+                            op: "setStyle";
+                            styles: {
+                                [key: string]: string;
+                            };
+                        } | {
+                            selector: string;
+                            nth?: number;
+                            /** @constant */
+                            op: "hide";
+                        } | {
+                            selector: string;
+                            nth?: number;
+                            /** @constant */
+                            op: "replaceHref";
+                            value: string;
+                        })[];
+                        weight?: number;
+                    }[];
+                    start?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            name: string;
+                            hypothesis: string | null;
+                            /** @enum {string} */
+                            status: "draft" | "running" | "paused" | "completed" | "shipped" | "archived";
+                            /** @enum {string} */
+                            kind: "variation" | "split_url";
+                            page_url: string;
+                            /** @enum {string} */
+                            url_match_type: "exact" | "prefix" | "regex";
+                            goal: {
+                                id: string;
+                                /** @enum {string} */
+                                type: "form_submit" | "tel_click" | "cta_click" | "url_visit" | "selector_click";
+                                selector: string | null;
+                                url_pattern: string | null;
+                            } | null;
+                            traffic_split: number;
+                            variants: {
+                                id: string;
+                                name: string;
+                                is_control: boolean;
+                                weight: number;
+                                ops: ({
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setText";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setAttribute";
+                                    name: string;
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "addClass";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "removeClass";
+                                    value: string;
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "setStyle";
+                                    styles: {
+                                        [key: string]: string;
+                                    };
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "hide";
+                                } | {
+                                    selector: string;
+                                    nth?: number;
+                                    /** @constant */
+                                    op: "replaceHref";
+                                    value: string;
+                                })[];
+                                redirect_url: string | null;
+                            }[];
+                            /** @description Run-history coverage, not a certification of event quality or statistical confidence. Unrecorded activity is not eligible for new impression charges. */
+                            measurement_history: {
+                                /** @enum {string} */
+                                coverage: "not_started" | "unrecorded" | "partial" | "recorded";
+                                tracking_started_at: string | null;
+                                unknown_end: boolean;
+                            };
+                            started_at: string | null;
+                            completed_at: string | null;
+                            shipped_at: string | null;
+                            winner_variant_id: string | null;
+                            created_at: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     v1_phone_numbers_id_cnam_status_get: {
         parameters: {
             query?: never;
@@ -11150,6 +22962,11 @@ export interface operations {
                             cnam_display_name: string | null;
                             cnam_status: string;
                             agent_id: string | null;
+                            /**
+                             * @description The sample line captures test calls and texts locally.
+                             * @constant
+                             */
+                            delivery_mode?: "capture_only";
                             texting_enabled: boolean;
                             /** @enum {string} */
                             texting_status: "approved" | "pending" | "rejected" | "not_registered";
@@ -11436,14 +23253,345 @@ export interface operations {
             };
         };
     };
+    v1_reports_summary_get: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            period: {
+                                from: string;
+                                to: string;
+                                time_zone: string;
+                            };
+                            previous_period: {
+                                from: string;
+                                to: string;
+                            };
+                            /** @description Whose deals the sales figures cover */
+                            scope: string;
+                            sales: {
+                                current: {
+                                    sold: number;
+                                    sold_new: number;
+                                    sold_used: number;
+                                    sold_other: number;
+                                    sold_delivered: number;
+                                    new_opportunities: number;
+                                    new_opportunities_new: number;
+                                    new_opportunities_used: number;
+                                    appointments_booked: number;
+                                    /** @description Deals with a recorded visit */
+                                    visits: number;
+                                };
+                                previous: {
+                                    sold: number;
+                                    sold_new: number;
+                                    sold_used: number;
+                                    sold_other: number;
+                                    sold_delivered: number;
+                                    new_opportunities: number;
+                                    new_opportunities_new: number;
+                                    new_opportunities_used: number;
+                                    appointments_booked: number;
+                                    /** @description Deals with a recorded visit */
+                                    visits: number;
+                                };
+                            };
+                            pipeline: {
+                                open: number;
+                                unassigned: number;
+                                /** @description Open deals with nothing recorded in 7 days */
+                                quiet_7_days: number;
+                            };
+                            top_sellers: {
+                                name: string;
+                                sold: number;
+                            }[];
+                            /** @description Null when response time could not be read */
+                            response: {
+                                goal_minutes: number;
+                                current: {
+                                    leads: number;
+                                    /** @description Leads answered or past the goal: the ones response time is measured on */
+                                    measured: number;
+                                    answered_within_goal: number;
+                                    median_minutes: number | null;
+                                    answered_by_person: number;
+                                    person_within_goal: number;
+                                    person_median_minutes: number | null;
+                                    videos_sent: number;
+                                    videos_watched: number;
+                                };
+                                previous: {
+                                    leads: number;
+                                    /** @description Leads answered or past the goal: the ones response time is measured on */
+                                    measured: number;
+                                    answered_within_goal: number;
+                                    median_minutes: number | null;
+                                    answered_by_person: number;
+                                    person_within_goal: number;
+                                    person_median_minutes: number | null;
+                                    videos_sent: number;
+                                    videos_watched: number;
+                                } | null;
+                            } | null;
+                            /** @description Workspace-wide calls and messages; null when the caller may not see the whole workspace */
+                            activity: {
+                                current: {
+                                    inbound_calls: number;
+                                    inbound_answered: number;
+                                    inbound_missed: number;
+                                    outbound_calls: number;
+                                    outbound_connected: number;
+                                    talk_minutes: number;
+                                    /** @description Inbound calls answered plus outbound calls connected */
+                                    conversations: number;
+                                    texts_sent: number;
+                                    texts_received: number;
+                                    emails_sent: number;
+                                    emails_received: number;
+                                    booked: number;
+                                    qualified: number;
+                                    callbacks_requested: number;
+                                    replies: number;
+                                    /** @description Bookings, qualified leads, callback requests, replies and other outcomes */
+                                    results: number;
+                                };
+                                previous: {
+                                    inbound_calls: number;
+                                    inbound_answered: number;
+                                    inbound_missed: number;
+                                    outbound_calls: number;
+                                    outbound_connected: number;
+                                    talk_minutes: number;
+                                    /** @description Inbound calls answered plus outbound calls connected */
+                                    conversations: number;
+                                    texts_sent: number;
+                                    texts_received: number;
+                                    emails_sent: number;
+                                    emails_received: number;
+                                    booked: number;
+                                    qualified: number;
+                                    callbacks_requested: number;
+                                    replies: number;
+                                    /** @description Bookings, qualified leads, callback requests, replies and other outcomes */
+                                    results: number;
+                                };
+                                busiest_outreach: {
+                                    id: string;
+                                    name: string;
+                                    dials: number;
+                                    outcomes: number;
+                                }[];
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_room_token_rejoin_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description This endpoint revalidates current state on every request and does not replay cached responses. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    call_id: string;
+                    from_number: string;
+                    to_number: string;
+                    ttl_seconds?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            token: string;
+                            room_url: string;
+                            room_name: string;
+                            /** Format: uuid */
+                            call_id: string;
+                            expires_in: number;
+                            maximum_call_seconds: number;
+                            from_number: string;
+                            to_number: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     v1_room_token_post: {
         parameters: {
             query?: never;
             header?: {
-                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
-                "Idempotency-Key"?: string;
                 /** @description Optional end-user IPv4 or IPv6 address reported by your server for the browser caller. Stored as client-reported diagnostics, separately from the API request IP; never used for authentication. Raw IPs expire after 30 days. */
                 "X-Revdesk-Caller-IP"?: string;
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
             };
             path?: never;
             cookie?: never;
@@ -11478,8 +23626,312 @@ export interface operations {
                             room_name: string;
                             call_id: string;
                             expires_in: number;
+                            maximum_call_seconds?: number;
                             from_number: string;
                             to_number: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_routing_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            version: number;
+                            /** @description Whether this user can change routing (owners and admins) */
+                            can_manage: boolean;
+                            default: {
+                                /**
+                                 * @description shared_queue: work waits for any rep to claim it; round_robin: work goes to the next rep in member_ids in turn
+                                 * @enum {string}
+                                 */
+                                mode: "shared_queue" | "round_robin";
+                                /** @description Reps in the rotation (round robin) or told about new work (shared queue) */
+                                member_ids: string[];
+                                /** @description A returning customer goes back to the rep who already owns them, when that rep can take it */
+                                prefer_existing_owner: boolean;
+                                /** @description How long a rep has to respond before the work is overdue */
+                                response_minutes: number;
+                            };
+                            team_rules: {
+                                /**
+                                 * @description shared_queue: work waits for any rep to claim it; round_robin: work goes to the next rep in member_ids in turn
+                                 * @enum {string}
+                                 */
+                                mode: "shared_queue" | "round_robin";
+                                /** @description Reps in the rotation (round robin) or told about new work (shared queue) */
+                                member_ids: string[];
+                                /** @description A returning customer goes back to the rep who already owns them, when that rep can take it */
+                                prefer_existing_owner: boolean;
+                                /** @description How long a rep has to respond before the work is overdue */
+                                response_minutes: number;
+                                /** Format: uuid */
+                                team_id: string;
+                                team_name: string | null;
+                            }[];
+                            /** @description Who takes a new lead or draft the rule gives to nobody; the workspace owner unless set */
+                            fallback_user_id: string | null;
+                            teams: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            }[];
+                            /** @description People who can be put in a rule (admins only; empty otherwise) */
+                            eligible_members: {
+                                /** Format: uuid */
+                                user_id: string;
+                                name: string | null;
+                                email: string;
+                                team_ids: string[];
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_routing_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: uuid
+                     * @description Change one team's rule instead of the workspace rule. Team ids come from GET /v1/routing
+                     */
+                    team_id?: string;
+                    /**
+                     * @description With team_id: remove the team's own rule so it follows the workspace rule
+                     * @constant
+                     */
+                    use_workspace_rule?: true;
+                    /**
+                     * @description shared_queue: work waits for any rep to claim it; round_robin: work goes to the next rep in member_ids in turn
+                     * @enum {string}
+                     */
+                    mode?: "shared_queue" | "round_robin";
+                    /** @description Replaces the list of reps (user ids from eligible_members) */
+                    member_ids?: string[];
+                    prefer_existing_owner?: boolean;
+                    response_minutes?: number;
+                    /** @description Who takes work the rule gives to nobody; null means the workspace owner */
+                    fallback_user_id?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            version: number;
+                            /** @description Whether this user can change routing (owners and admins) */
+                            can_manage: boolean;
+                            default: {
+                                /**
+                                 * @description shared_queue: work waits for any rep to claim it; round_robin: work goes to the next rep in member_ids in turn
+                                 * @enum {string}
+                                 */
+                                mode: "shared_queue" | "round_robin";
+                                /** @description Reps in the rotation (round robin) or told about new work (shared queue) */
+                                member_ids: string[];
+                                /** @description A returning customer goes back to the rep who already owns them, when that rep can take it */
+                                prefer_existing_owner: boolean;
+                                /** @description How long a rep has to respond before the work is overdue */
+                                response_minutes: number;
+                            };
+                            team_rules: {
+                                /**
+                                 * @description shared_queue: work waits for any rep to claim it; round_robin: work goes to the next rep in member_ids in turn
+                                 * @enum {string}
+                                 */
+                                mode: "shared_queue" | "round_robin";
+                                /** @description Reps in the rotation (round robin) or told about new work (shared queue) */
+                                member_ids: string[];
+                                /** @description A returning customer goes back to the rep who already owns them, when that rep can take it */
+                                prefer_existing_owner: boolean;
+                                /** @description How long a rep has to respond before the work is overdue */
+                                response_minutes: number;
+                                /** Format: uuid */
+                                team_id: string;
+                                team_name: string | null;
+                            }[];
+                            /** @description Who takes a new lead or draft the rule gives to nobody; the workspace owner unless set */
+                            fallback_user_id: string | null;
+                            teams: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            }[];
+                            /** @description People who can be put in a rule (admins only; empty otherwise) */
+                            eligible_members: {
+                                /** Format: uuid */
+                                user_id: string;
+                                name: string | null;
+                                email: string;
+                                team_ids: string[];
+                            }[];
                         };
                     };
                 };
@@ -11575,7 +24027,7 @@ export interface operations {
                         production_data: false;
                         /** @constant */
                         authentication_required: false;
-                        operations: ("list_calls" | "create_contact" | "send_sms" | "place_call")[];
+                        operations: ("list_calls" | "create_contact" | "send_sms" | "place_call" | "mailbox_health" | "create_campaign" | "preview_enrollment")[];
                     };
                 };
             };
@@ -11654,7 +24106,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /** @enum {string} */
-                    operation: "list_calls" | "create_contact" | "send_sms" | "place_call";
+                    operation: "list_calls" | "create_contact" | "send_sms" | "place_call" | "mailbox_health" | "create_campaign" | "preview_enrollment";
                     /** @default {} */
                     input: {
                         [key: string]: unknown;
@@ -11682,9 +24134,606 @@ export interface operations {
                         /** @constant */
                         performed: false;
                         /** @enum {string} */
-                        operation: "list_calls" | "create_contact" | "send_sms" | "place_call";
+                        operation: "list_calls" | "create_contact" | "send_sms" | "place_call" | "mailbox_health" | "create_campaign" | "preview_enrollment";
                         synthetic_result: {
                             [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_settings_features_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description full shows every RevDesk screen; agents keeps the workspace to AI agents and leads
+                     * @enum {string}
+                     */
+                    workspace_experience?: "full" | "agents";
+                    /** @description RevDesk CRM: pipeline and deals */
+                    crm?: boolean;
+                    /** @description Outreach: campaigns and audiences */
+                    outreach?: boolean;
+                    /** @description Bookings: the team scheduling workspace */
+                    bookings?: boolean;
+                    /** @description Marketing: Ads, Website, Reviews and Convert (beta) */
+                    marketing?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /**
+                             * @description full shows every RevDesk screen; agents keeps the workspace to AI agents and leads
+                             * @enum {string}
+                             */
+                            workspace_experience: "full" | "agents";
+                            /** @description RevDesk CRM: pipeline and deals */
+                            crm: boolean;
+                            /** @description Outreach: campaigns and audiences */
+                            outreach: boolean;
+                            /** @description Bookings: the team scheduling workspace */
+                            bookings: boolean;
+                            /** @description Marketing: Ads, Website, Reviews and Convert (beta) */
+                            marketing: boolean;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_settings_open_hours_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Each weekday's hours; a day left out is closed */
+                    days: {
+                        monday?: {
+                            /** @description False when the business is closed all day */
+                            open: boolean;
+                            /** @description Opening time, 24-hour HH:MM; required when open */
+                            start_time?: string;
+                            /** @description Closing time, 24-hour HH:MM; required when open */
+                            end_time?: string;
+                        };
+                        tuesday?: {
+                            /** @description False when the business is closed all day */
+                            open: boolean;
+                            /** @description Opening time, 24-hour HH:MM; required when open */
+                            start_time?: string;
+                            /** @description Closing time, 24-hour HH:MM; required when open */
+                            end_time?: string;
+                        };
+                        wednesday?: {
+                            /** @description False when the business is closed all day */
+                            open: boolean;
+                            /** @description Opening time, 24-hour HH:MM; required when open */
+                            start_time?: string;
+                            /** @description Closing time, 24-hour HH:MM; required when open */
+                            end_time?: string;
+                        };
+                        thursday?: {
+                            /** @description False when the business is closed all day */
+                            open: boolean;
+                            /** @description Opening time, 24-hour HH:MM; required when open */
+                            start_time?: string;
+                            /** @description Closing time, 24-hour HH:MM; required when open */
+                            end_time?: string;
+                        };
+                        friday?: {
+                            /** @description False when the business is closed all day */
+                            open: boolean;
+                            /** @description Opening time, 24-hour HH:MM; required when open */
+                            start_time?: string;
+                            /** @description Closing time, 24-hour HH:MM; required when open */
+                            end_time?: string;
+                        };
+                        saturday?: {
+                            /** @description False when the business is closed all day */
+                            open: boolean;
+                            /** @description Opening time, 24-hour HH:MM; required when open */
+                            start_time?: string;
+                            /** @description Closing time, 24-hour HH:MM; required when open */
+                            end_time?: string;
+                        };
+                        sunday?: {
+                            /** @description False when the business is closed all day */
+                            open: boolean;
+                            /** @description Opening time, 24-hour HH:MM; required when open */
+                            start_time?: string;
+                            /** @description Closing time, 24-hour HH:MM; required when open */
+                            end_time?: string;
+                        };
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Null when nobody has set hours */
+                            days: {
+                                [key: string]: {
+                                    open: boolean;
+                                    start_time: string | null;
+                                    end_time: string | null;
+                                };
+                            } | null;
+                            time_zone: string;
+                            /** @enum {string} */
+                            source: "department" | "sales" | "workspace" | "none";
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_settings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            workspace_id: string;
+                            name: string;
+                            slug: string;
+                            time_zone: string;
+                            week_start: string;
+                            website_url: string | null;
+                            business_description: string | null;
+                            service_area: string | null;
+                            practice_type: string | null;
+                            practice_subtype: string | null;
+                            /** @description Read-only here; it is the address used for phone-number registration */
+                            address: {
+                                legal_business_name: string | null;
+                                street: string | null;
+                                unit: string | null;
+                                city: string | null;
+                                region: string | null;
+                                postal_code: string | null;
+                                country: string | null;
+                            };
+                            open_hours: {
+                                /** @description Null when nobody has set hours */
+                                days: {
+                                    [key: string]: {
+                                        open: boolean;
+                                        start_time: string | null;
+                                        end_time: string | null;
+                                    };
+                                } | null;
+                                time_zone: string;
+                                /** @enum {string} */
+                                source: "department" | "sales" | "workspace" | "none";
+                            };
+                            features: {
+                                /**
+                                 * @description full shows every RevDesk screen; agents keeps the workspace to AI agents and leads
+                                 * @enum {string}
+                                 */
+                                workspace_experience: "full" | "agents";
+                                /** @description RevDesk CRM: pipeline and deals */
+                                crm: boolean;
+                                /** @description Outreach: campaigns and audiences */
+                                outreach: boolean;
+                                /** @description Bookings: the team scheduling workspace */
+                                bookings: boolean;
+                                /** @description Marketing: Ads, Website, Reviews and Convert (beta) */
+                                marketing: boolean;
+                            };
+                            /** Format: uri */
+                            settings_url: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_settings_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Business name shown to customers and the team */
+                    name?: string;
+                    /** @description IANA time zone, e.g. America/Chicago */
+                    time_zone?: unknown;
+                    /**
+                     * @description First day of the week on calendars
+                     * @enum {string}
+                     */
+                    week_start?: "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
+                    /** @description Business website; null clears it */
+                    website_url?: string | null;
+                    /** @description What the business does. AI agents use it when they talk to customers */
+                    business_description?: string;
+                    /** @description Where the business serves customers. AI agents use it when they talk to customers */
+                    service_area?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            workspace_id: string;
+                            name: string;
+                            slug: string;
+                            time_zone: string;
+                            week_start: string;
+                            website_url: string | null;
+                            business_description: string | null;
+                            service_area: string | null;
+                            practice_type: string | null;
+                            practice_subtype: string | null;
+                            /** @description Read-only here; it is the address used for phone-number registration */
+                            address: {
+                                legal_business_name: string | null;
+                                street: string | null;
+                                unit: string | null;
+                                city: string | null;
+                                region: string | null;
+                                postal_code: string | null;
+                                country: string | null;
+                            };
+                            open_hours: {
+                                /** @description Null when nobody has set hours */
+                                days: {
+                                    [key: string]: {
+                                        open: boolean;
+                                        start_time: string | null;
+                                        end_time: string | null;
+                                    };
+                                } | null;
+                                time_zone: string;
+                                /** @enum {string} */
+                                source: "department" | "sales" | "workspace" | "none";
+                            };
+                            features: {
+                                /**
+                                 * @description full shows every RevDesk screen; agents keeps the workspace to AI agents and leads
+                                 * @enum {string}
+                                 */
+                                workspace_experience: "full" | "agents";
+                                /** @description RevDesk CRM: pipeline and deals */
+                                crm: boolean;
+                                /** @description Outreach: campaigns and audiences */
+                                outreach: boolean;
+                                /** @description Bookings: the team scheduling workspace */
+                                bookings: boolean;
+                                /** @description Marketing: Ads, Website, Reviews and Convert (beta) */
+                                marketing: boolean;
+                            };
+                            /** Format: uri */
+                            settings_url: string;
                         };
                     };
                 };
@@ -11987,6 +25036,8 @@ export interface operations {
                             to: string;
                             from: string;
                             status: string;
+                            /** @constant */
+                            simulated?: true;
                         };
                     };
                 };
@@ -12836,6 +25887,705 @@ export interface operations {
             };
         };
     };
+    v1_titles_id_chase_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Human-readable missing item (e.g. insurance card). */
+                    missing_document: string;
+                    /**
+                     * @default en
+                     * @enum {string}
+                     */
+                    language: "en" | "es";
+                    /**
+                     * @default sms
+                     * @enum {string}
+                     */
+                    channel: "sms" | "email" | "both";
+                    custom_message?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            sent: boolean;
+                            sms_message_id: string | null;
+                            sms_from: string | null;
+                            email_id: string | null;
+                            message: string;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_titles_id_export_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    format: "form_130u_pdf" | "webdealer_csv" | "packet_pdf" | "out_of_state_packet_pdf";
+                    destination_state?: string;
+                    safety_buffer_cents?: number;
+                    /** @default false */
+                    include_header: boolean;
+                    /** @default false */
+                    flatten_pdf: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @enum {string} */
+                            format: "form_130u_pdf" | "webdealer_csv" | "packet_pdf" | "out_of_state_packet_pdf";
+                            filename: string;
+                            content_type: string;
+                            content_base64: string;
+                            page_count?: number;
+                            included_order?: string[];
+                            validation_issues: {
+                                column: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_titles_id_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            deal_id: string;
+                            buyer_name: string;
+                            unit_label: string;
+                            vin: string | null;
+                            filing_county: string;
+                            /** @enum {string} */
+                            status: "TO_FIX" | "READY_TO_FILE" | "WITH_COUNTY" | "REJECTED" | "APPROVED";
+                            eplate_number: string | null;
+                            days_left: number | null;
+                            rejection_reason: string | null;
+                            fees: {
+                                [key: string]: unknown;
+                            };
+                            required_documents: {
+                                kind: string;
+                                name: string;
+                                why: string;
+                                /** @enum {string} */
+                                added_by: "fi" | "title_clerk";
+                                present: boolean;
+                            }[];
+                            webdealer_issues: {
+                                column: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_titles_id_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    filing_county?: string;
+                    eplate_number?: string | null;
+                    emissions_vir_verified?: boolean;
+                    vtr136_signed?: boolean;
+                    /** @enum {string} */
+                    status?: "TO_FIX" | "READY_TO_FILE" | "WITH_COUNTY" | "REJECTED" | "APPROVED";
+                    rejection_reason?: string | null;
+                    mark_stickers_delivered?: boolean;
+                    mark_buyer_notified?: boolean;
+                    notify_buyer?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            deal_id: string;
+                            /** @enum {string} */
+                            status: "TO_FIX" | "READY_TO_FILE" | "WITH_COUNTY" | "REJECTED" | "APPROVED";
+                            filing_county: string;
+                            eplate_number: string | null;
+                            rejection_reason: string | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_titles_get: {
+        parameters: {
+            query?: {
+                status?: "TO_FIX" | "READY_TO_FILE" | "WITH_COUNTY" | "REJECTED" | "APPROVED";
+                county?: string;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            deal_id: string;
+                            buyer_name: string;
+                            unit_label: string;
+                            vin: string | null;
+                            rooftop_name: string | null;
+                            filing_county: string;
+                            /** @enum {string} */
+                            status: "TO_FIX" | "READY_TO_FILE" | "WITH_COUNTY" | "REJECTED" | "APPROVED";
+                            eplate_number: string | null;
+                            days_left: number | null;
+                            rejection_reason: string | null;
+                            sale_price_cents: number | null;
+                        }[];
+                        meta: {
+                            page_size: number;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    v1_titles_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    deal_id: string;
+                    filing_county?: string;
+                    buyer_county?: string | null;
+                    /** @enum {string} */
+                    county_selection_basis?: "buyer_residence" | "dealer_county" | "lienholder_county";
+                    /** @enum {string} */
+                    vehicle_category?: "auto" | "motorhome" | "travel_trailer" | "utility_trailer";
+                    /** @enum {string} */
+                    fuel_type?: "gas" | "diesel" | "electric" | "none";
+                    gvwr_lbs?: number | null;
+                    dealer_financed?: boolean;
+                    out_of_state_buyer?: boolean;
+                    eplate_number?: string | null;
+                    emissions_vir_verified?: boolean;
+                    vtr136_signed?: boolean;
+                    /** @enum {string} */
+                    status?: "TO_FIX" | "READY_TO_FILE" | "WITH_COUNTY" | "REJECTED" | "APPROVED";
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            deal_id: string;
+                            /** @enum {string} */
+                            status: "TO_FIX" | "READY_TO_FILE" | "WITH_COUNTY" | "REJECTED" | "APPROVED";
+                            filing_county: string;
+                            eplate_number: string | null;
+                        };
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "WWW-Authenticate": components["headers"]["WWWAuthenticate"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict (incl. idempotency conflicts) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    RateLimit: components["headers"]["RateLimit"];
+                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
+                    "X-RateLimit-Limit": components["headers"]["XRateLimitLimit"];
+                    "X-RateLimit-Remaining": components["headers"]["XRateLimitRemaining"];
+                    "X-RateLimit-Reset": components["headers"]["XRateLimitReset"];
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     v1_usage_phoneId_get: {
         parameters: {
             query?: never;
@@ -13342,10 +27092,10 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
-                "Idempotency-Key"?: string;
                 /** @description Optional end-user IPv4 or IPv6 address reported by your server for the browser caller. Stored as client-reported diagnostics, separately from the API request IP; never used for authentication. Raw IPs expire after 30 days. */
                 "X-Revdesk-Caller-IP"?: string;
+                /** @description UUID — when present, deduplicates repeat submissions. See /api-reference/idempotency. */
+                "Idempotency-Key"?: string;
             };
             path?: never;
             cookie?: never;

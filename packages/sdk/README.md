@@ -1,8 +1,11 @@
 # @revdesk/sdk
 
-Official typed TypeScript client for the [RevDesk](https://revdesk.com) v1 API — phone numbers,
-calls, SMS, caller IDs, caller trust, usage, and sub-entities. Types are generated directly from the
-RevDesk OpenAPI spec, so request and response shapes always match the live API.
+Official TypeScript client for [RevDev](https://revdesk.dev), RevDesk's two-pillar developer platform on one API key:
+
+1. **Campaigns & Comms** (`revdesk.campaigns`, `revdesk.calls`, `revdesk.sms`, `revdesk.phoneNumbers`, `revdesk.callerTrust`, `revdesk.agents`, `revdesk.webrtc`, `revdesk.mailboxes`)
+2. **RevBooks API** (`revdesk.auto`) for 50-state VIN decode + NHTSA recalls, ZIP/county vehicle tax and DMV fee math, dynamic F&I/DMV checklists, deal-jacket PDF audits, and title filings.
+
+Types are generated directly from the OpenAPI 3.1 contract.
 
 [![npm](https://img.shields.io/npm/v/@revdesk/sdk)](https://www.npmjs.com/package/@revdesk/sdk)
 
@@ -36,6 +39,93 @@ await revdesk.calls.dial({ from_number: "+15551230000", to_number: "+15554560000
 // Send an SMS
 await revdesk.sms.send({ from: "+15551230000", to: "+15554560000", message: "Hi!" });
 ```
+
+## RevBooks API (VIN, 50-state taxes, F&I checklists, deal audits, titles)
+
+```ts
+// Decode a 17-char VIN + open NHTSA safety recalls
+const { data: vehicle } = await revdesk.auto.decodeVin("1HGCM82633A004352");
+
+// Calculate 50-state ZIP/county vehicle taxes and DMV fees
+const { data: taxes } = await revdesk.auto.calculateTaxes({
+  zip: "33131",
+  selling_state: "TX",
+  sale_price_cents: 4250000,
+  trade_in_cents: 1200000,
+  is_new: false,
+});
+
+// Generate the required desk, F&I, buyer-action, and title-vault checklist
+const { data: checklist } = await revdesk.auto.checklist({
+  deal_type: "finance",
+  condition: "used",
+  vehicle_category: "auto",
+  has_trade_in: true,
+  selling_state: "TX",
+  zip: "33131",
+});
+```
+
+## Follow up on a buying signal
+
+When a known buyer returns to your pricing page, check which active campaign would respond.
+Use an existing contact ID and a server key with `campaigns:write`. Previewing keeps the event
+available and schedules no outreach.
+
+```ts
+import type { CampaignSignal } from "@revdesk/sdk";
+
+const event = {
+  signal: "pricing_revisited",
+  contact_id: "contact_123",
+  event_id: "web:visit-8042",
+} satisfies CampaignSignal;
+
+const { data } = await revdesk.campaigns.previewSignal(event);
+console.log(data.status, data.campaign_id, data.first_step);
+```
+
+To submit the live event, call `revdesk.campaigns.recordSignal(event)` separately. RevDesk checks
+routing again and can start outreach immediately. Give each event a unique `event_id` across your
+workspace and reuse it for every retry.
+
+### Choose a campaign yourself
+
+If your app selects a specific campaign, preview enrollment with the lead's email or phone number.
+
+```ts
+import type { CampaignEnrollment } from "@revdesk/sdk";
+
+const id = process.env.REVDESK_CAMPAIGN_ID!;
+const lead = {
+  email: "dana@example.com",
+  signal: "pricing_revisited",
+  variables: { model: "Tacoma" },
+} satisfies CampaignEnrollment;
+
+const { data } = await revdesk.campaigns.previewEnrollment(id, lead);
+console.log(data.status, data.first_step, data.would_trigger_planning);
+```
+
+For live enrollment, call `revdesk.campaigns.enroll(id, lead, { idempotencyKey })`.
+Reuse the same key when retrying that event. A running campaign can begin outreach immediately.
+To review a new campaign first, use `revdesk.campaigns.create(draft)` to save it and
+`revdesk.campaigns.start(id)` to launch it.
+
+## Check hosted email delivery
+
+Use a server key owned by a workspace admin or owner with the explicit `deliverability:read` scope.
+
+```ts
+const { data } = await revdesk.mailboxes.health(process.env.REVDESK_MAILBOX_ID!);
+console.log(data.counts.delivered, data.placement?.providers);
+
+if (data.placement_hold === true) console.log("Review this mailbox before sending.");
+if (data.placement_hold === null) console.log("This mailbox needs a capacity review.");
+```
+
+The read returns stored observations and cannot send mail or authorize a campaign.
+See [Deliverability](https://docs.revdesk.com/api-reference/deliverability) for the reporting window and a keyless sample.
 
 ## CLI
 
@@ -96,7 +186,7 @@ for await (const number of revdesk.phoneNumbers.listAll()) {
 }
 ```
 
-`listAll()` is available on `phoneNumbers`, `agents`, `subEntities`, and `callerTrust.reputation.numbers`.
+`listAll()` is available on `campaigns`, `phoneNumbers`, `agents`, `subEntities`, and `callerTrust.reputation.numbers`.
 
 ## Idempotency
 
@@ -127,7 +217,7 @@ try {
     if (err.fields) console.error("field errors:", err.fields);
     if (err.docUrl) console.error("see:", err.docUrl);
     if (err.isRetryable) {
-      /* rate-limited or 5xx — safe to retry */
+      /* rate-limited or 5xx: safe to retry */
     }
   }
 }

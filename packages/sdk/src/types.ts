@@ -14,12 +14,9 @@ export type OperationId = keyof operations;
 
 type JsonOf<T> = T extends { content: { "application/json": infer B } } ? B : never;
 
-/** The `application/json` body of an operation's 2xx (always 200 in this API) response. */
-export type SuccessOf<O extends OperationId> = operations[O]["responses"] extends {
-  200: infer R;
-}
-  ? JsonOf<R>
-  : never;
+/** Include created (201) and accepted (202) envelopes as well as ordinary reads (200). */
+type SuccessJson<Responses> = JsonOf<Responses[Extract<keyof Responses, 200 | 201 | 202>]>;
+export type SuccessOf<O extends OperationId> = SuccessJson<operations[O]["responses"]>;
 
 /** The `application/json` request body of an operation, or `never` if it takes none. */
 export type RequestBodyOf<O extends OperationId> = operations[O] extends {

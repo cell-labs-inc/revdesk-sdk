@@ -2,10 +2,13 @@ import { HttpClient, type HttpClientOptions } from "./http";
 import {
   AccountResource,
   AgentsResource,
+  AutoResource,
   CallerIdsResource,
   CallerTrustResource,
   CallsResource,
+  CampaignsResource,
   ClientTokensResource,
+  MailboxesResource,
   MeResource,
   PhoneNumbersResource,
   SmsResource,
@@ -40,6 +43,9 @@ export class RevDesk {
   readonly callerIds: CallerIdsResource;
   readonly calls: CallsResource;
   readonly agents: AgentsResource;
+  readonly auto: AutoResource;
+  readonly campaigns: CampaignsResource;
+  readonly mailboxes: MailboxesResource;
   readonly sms: SmsResource;
   readonly callerTrust: CallerTrustResource;
   readonly usage: UsageResource;
@@ -55,6 +61,9 @@ export class RevDesk {
     this.callerIds = new CallerIdsResource(http);
     this.calls = new CallsResource(http);
     this.agents = new AgentsResource(http);
+    this.auto = new AutoResource(http);
+    this.campaigns = new CampaignsResource(http);
+    this.mailboxes = new MailboxesResource(http);
     this.sms = new SmsResource(http);
     this.callerTrust = new CallerTrustResource(http);
     this.usage = new UsageResource(http);

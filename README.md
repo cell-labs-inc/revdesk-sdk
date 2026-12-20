@@ -10,7 +10,7 @@ and connection settings for the hosted MCP server.
 [![npm](https://img.shields.io/npm/v/@revdesk/sdk)](https://www.npmjs.com/package/@revdesk/sdk)
 [![agent skills](https://img.shields.io/badge/agent_skills-skills.sh-111827)](https://skills.sh/cell-labs-inc/revdesk-sdk)
 
-[Developer platform](https://www.revdesk.com/developers) ·
+[Developer platform](https://www.revdesk.dev) ·
 [RevDesk API](https://www.revdesk.com/developers/api) ·
 [Authentication](https://www.revdesk.com/developers/auth) ·
 [Documentation](https://docs.revdesk.com/api-reference/sdks) ·

@@ -1,5 +1,11 @@
 # @revdesk/sdk
 
+## 0.3.0
+
+### Minor Changes
+
+- fd978d7: Read hosted email delivery reports, inbox placement tests and review holds with `revdesk.mailboxes.health(mailboxId)`. The sandbox now includes a `mailbox_health` sample.
+
 ## 0.2.2
 
 ### Patch Changes

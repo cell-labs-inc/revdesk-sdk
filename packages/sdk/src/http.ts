@@ -17,6 +17,8 @@ export interface RequestInitOptions<TQuery = unknown, TBody = unknown> {
   /** Sent as the `Idempotency-Key` header; safe to retry the request verbatim. */
   idempotencyKey?: string;
   signal?: AbortSignal;
+  /** Reject redirects for operations that must reach only their designated endpoint. */
+  redirect?: "error";
 }
 
 const DEFAULT_BASE_URL = "https://api.revdesk.com";
@@ -82,6 +84,7 @@ export class HttpClient {
       headers,
       body: hasBody ? JSON.stringify(init.body) : undefined,
       signal: init.signal,
+      ...(init.redirect ? { redirect: init.redirect } : {}),
     });
 
     const requestId = response.headers.get("x-request-id") ?? undefined;

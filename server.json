@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.cell-labs-inc/revdesk-product",
   "title": "RevDesk",
-  "description": "Turn inquiries into bookings and sales with AI agents, adaptive campaigns, calls and texts.",
-  "version": "1.1.1",
-  "websiteUrl": "https://www.revdesk.com/developers",
+  "description": "Auto data, 50-state vehicle taxes and titles, adaptive campaigns, AI agents, calls and texts.",
+  "version": "1.1.2",
+  "websiteUrl": "https://www.revdesk.dev",
   "icons": [
     {
       "src": "https://www.revdesk.com/compressed.png",
